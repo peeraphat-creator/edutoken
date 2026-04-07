@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Cross-platform Viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <!-- Theme Color for Browser UI -->
+  <meta name="theme-color" content="#0D0E1A" />
+  <meta name="msapplication-TileColor" content="#0D0E1A" />
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EduToken" />
+  <!-- Android Chrome -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- SEO / Social -->
+  <meta name="application-name" content="EduToken" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>EduToken | ระบบจัดการรายวิชา</title>
+  <meta name="description" content="ระบบจัดการรายวิชาออนไลน์สำหรับนักเรียน ปวช.2 พร้อมระบบโทเค้นและกระดานอันดับ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2026032303" />
+</head>
+
+<body>
+
+  <!-- ===== ANIMATED BACKGROUND ===== -->
+  <div class="bg-aurora" id="bg-aurora">
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+  </div>
+  <div class="bg-grid"></div>
+  <div class="particles" id="particles-container"></div>
+
+  <!-- ===== AUTH SECTION ===== -->
+  <div class="auth-wrapper" id="auth-wrapper">
+    <!-- Hero Left -->
+    <div class="auth-hero">
+      <div class="hero-content">
+        <div class="hero-logo">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="28" fill="url(#logoGrad)" />
+            <path d="M18 22l10-6 10 6v10l-10 6-10-6V22z" stroke="white" stroke-width="2" fill="none" />
+            <circle cx="28" cy="28" r="4" fill="white" />
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="56" y2="56">
+                <stop offset="0%" stop-color="#6C63FF" />
+                <stop offset="100%" stop-color="#3EC6E0" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="hero-logo-text">EduToken</span>
+        </div>
+        <h1 class="hero-title">ยินดีต้อนรับสู่<br /><span class="gradient-text">ระบบจัดการรายวิชา</span></h1>
+        <p class="hero-desc">สะสมโทเค้น เรียนรู้อย่างสนุก แข่งขันกับเพื่อนในห้อง<br />พร้อมระบบกระดานอันดับแบบเรียลไทม์
+        </p>
+        <div class="hero-badges">
+          <div class="badge"><span class="badge-icon">🏆</span> Leaderboard</div>
+          <div class="badge"><span class="badge-icon">⚡</span> Real-time</div>
+          <div class="badge"><span class="badge-icon">🎯</span> Token System</div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num" id="hero-room-count">-</span>
+            <span class="stat-label">ห้องเรียน</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" id="hero-token-count">-</span>
+            <span class="stat-label">โทเค้น</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" id="hero-student-count">-</span>
+            <span class="stat-label">นักเรียน</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+    </div>
+
+    <!-- Auth Right -->
+    <div class="auth-panel">
+      <div class="auth-card" id="auth-card">
+
+        <!-- Tab Switcher -->
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+          <button class="tab-btn" id="tab-register" onclick="switchTab('register')">สมัครสมาชิก</button>
+          <div class="tab-indicator" id="tab-indicator"></div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div class="auth-form active" id="form-login">
+          <h2 class="form-title">ยินดีต้อนรับ 👋</h2>
+          <p class="form-subtitle">เข้าสู่ระบบ EduToken</p>
+
+          <!-- Google Sign In -->
+          <button class="btn-google" id="btn-google-login" onclick="signInWithGoogle()">
+            <svg width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#FFC107"
+                d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z" />
+              <path fill="#FF3D00"
+                d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+              <path fill="#4CAF50"
+                d="M24 44c5.2 0 10-1.9 13.6-5l-6.3-5.3C29.3 35.3 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8H6.3C9.6 35.5 16.3 44 24 44z" />
+              <path fill="#1976D2"
+                d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.3 4.1-4.3 5.3l.1-.1 6.3 5.3C37.1 38.7 44 33 44 24c0-1.3-.1-2.6-.4-3.9z" />
+            </svg>
+            เข้าสู่ระบบด้วย Google
+          </button>
+
+          <div class="divider"><span>หรือ</span></div>
+
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="login-username" placeholder="ใส่ Username" autocomplete="off" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="login-password" placeholder="ใส่ Password ของคุณ" />
+            </div>
+          </div>
+          <div class="form-error" id="login-error"></div>
+          <button class="btn-primary" id="btn-login" onclick="handleLogin()">
+            <span>เข้าสู่ระบบ</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <p class="auth-switch">ยังไม่มีบัญชี? <a href="#" onclick="switchTab('register')">สมัครสมาชิก</a></p>
+          <div class="admin-login-hint"><a href="#" onclick="showAdminLoginModal()" id="admin-login-link">🔐
+              เข้าสู่ระบบสำหรับผู้ดูแล</a></div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="auth-form" id="form-register">
+          <h2 class="form-title">สร้างบัญชีใหม่ ✨</h2>
+          <p class="form-subtitle">เริ่มสะสมโทเค้นวันนี้เลย!</p>
+
+          <!-- Google Sign Up -->
+          <button class="btn-google" id="btn-google-register" onclick="signInWithGoogle()">
+            <svg width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#FFC107"
+                d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z" />
+              <path fill="#FF3D00"
+                d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+              <path fill="#4CAF50"
+                d="M24 44c5.2 0 10-1.9 13.6-5l-6.3-5.3C29.3 35.3 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8H6.3C9.6 35.5 16.3 44 24 44z" />
+              <path fill="#1976D2"
+                d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.3 4.1-4.3 5.3l.1-.1 6.3 5.3C37.1 38.7 44 33 44 24c0-1.3-.1-2.6-.4-3.9z" />
+            </svg>
+            สมัครด้วย Google
+          </button>
+
+          <div class="divider"><span>หรือกรอกข้อมูล</span></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-firstname">ชื่อจริง</label>
+              <div class="input-wrapper">
+                <span class="input-icon">✏️</span>
+                <input type="text" id="reg-firstname" placeholder="ชื่อจริง" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-lastname">นามสกุล</label>
+              <div class="input-wrapper">
+                <span class="input-icon">✏️</span>
+                <input type="text" id="reg-lastname" placeholder="นามสกุล" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-nickname">ชื่อเล่น</label>
+            <div class="input-wrapper">
+              <span class="input-icon">😎</span>
+              <input type="text" id="reg-nickname" placeholder="ชื่อเล่นของคุณ" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="reg-username" placeholder="Username สำหรับเข้าระบบ" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="reg-password" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 8 ตัว)" minlength="8" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">อีเมล</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input type="email" id="reg-email" placeholder="example@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">เบอร์โทรศัพท์</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📱</span>
+              <input type="tel" id="reg-phone" placeholder="0XX-XXX-XXXX" maxlength="10" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-room">ห้องเรียน</label>
+            <div class="input-wrapper select-wrapper">
+              <span class="input-icon">🏫</span>
+              <select id="reg-room">
+                <option value="">-- เลือกห้องเรียน --</option>
+                <option value="ปวช.2/8">ปวช.2/8</option>
+                <option value="ปวช.2/9">ปวช.2/9</option>
+                <option value="ปวช.2/10">ปวช.2/10</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-error" id="register-error"></div>
+          <button class="btn-primary" id="btn-register" onclick="handleRegister()">
+            <span>สมัครสมาชิก</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <p class="auth-switch">มีบัญชีแล้ว? <a href="#" onclick="switchTab('login')">เข้าสู่ระบบ</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div class="dashboard-wrapper hidden" id="dashboard-wrapper">
+
+    <!-- ===== VERTICAL SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Logo / Brand -->
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <svg width="28" height="28" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="28" fill="url(#sideLogoGrad)" />
+            <path d="M18 22l10-6 10 6v10l-10 6-10-6V22z" stroke="white" stroke-width="2" fill="none" />
+            <circle cx="28" cy="28" r="4" fill="white" />
+            <defs>
+              <linearGradient id="sideLogoGrad" x1="0" y1="0" x2="56" y2="56">
+                <stop offset="0%" stop-color="#6C63FF" />
+                <stop offset="100%" stop-color="#3EC6E0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="sidebar-nav">
+
+        <!-- หน้าหลัก -->
+        <a href="#" class="sidebar-item active" id="nav-dashboard" onclick="showSection('dashboard')"
+          data-tip="หน้าหลัก">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">หน้าหลัก</span>
+        </a>
+
+        <!-- อันดับ -->
+        <a href="#" class="sidebar-item" id="nav-leaderboard" onclick="showSection('leaderboard')"
+          data-tip="กระดานอันดับ">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="18 20 18 10" />
+              <polyline points="12 20 12 4" />
+              <polyline points="6 20 6 14" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">กระดานอันดับ</span>
+        </a>
+
+        <!-- แลกรางวัล -->
+        <a href="#" class="sidebar-item" id="nav-shop" onclick="showSection('shop')" data-tip="แลกรางวัล">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">แลกรางวัล</span>
+        </a>
+
+        <!-- แบบทดสอบ -->
+        <a href="#" class="sidebar-item" id="nav-quiz" onclick="showSection('quiz')" data-tip="แบบทดสอบ">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">แบบทดสอบ</span>
+        </a>
+
+        <!-- เช็คคะแนนงาน -->
+        <a href="#" class="sidebar-item" id="nav-assignment" onclick="showSection('assignment')"
+          data-tip="เช็คคะแนนงาน">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="9" y="11" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">เช็คคะแนนงาน</span>
+        </a>
+
+        <!-- Community -->
+        <a href="#" class="sidebar-item" id="nav-chat" onclick="showSection('chat')" data-tip="Community">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">Community</span>
+        </a>
+
+        <!-- เกมประกอบคอม -->
+        <a href="#" class="sidebar-item" id="nav-game" onclick="showSection('game')" data-tip="เกมประกอบคอม">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <line x1="12" y1="12" x2="12" y2="12.01" />
+              <path d="M7 12h2m4-2v4" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">เกมประกอบคอม</span>
+        </a>
+
+        <!-- เกมจับคู่ -->
+        <a href="#" class="sidebar-item" id="nav-cardgame"
+          onclick="showSection('cardgame'); if(!document.getElementById('cardgame-root').dataset.loaded){initCardGame();document.getElementById('cardgame-root').dataset.loaded='1';}"
+          data-tip="เกมจับคู่">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="3" width="9" height="14" rx="2" />
+              <rect x="13" y="7" width="9" height="14" rx="2" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">เกมจับคู่</span>
+        </a>
+
+        <!-- เกมเสียง -->
+        <a href="#" class="sidebar-item" id="nav-noisegame" onclick="showSection('noisegame')" data-tip="เกมเสียง">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="8" r="5" />
+              <path d="M9 13.5c0 2.5 1.2 4.5 3 5s3-2.5 3-5" />
+              <line x1="12" y1="18" x2="12" y2="22" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">เกมเสียง</span>
+        </a>
+
+        <!-- ระบบจับกลุ่ม -->
+        <a href="#" class="sidebar-item" id="nav-grouping" onclick="showSection('grouping')"
+          data-tip="จัดกลุ่มนักเรียน">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">จัดกลุ่มนักเรียน</span>
+        </a>
+
+        <!-- ⚔️ Battle Mode -->
+        <a href="#" class="sidebar-item" id="nav-battle" onclick="showSection('battle')" data-tip="Battle Mode">
+          <span class="sidebar-icon" style="color:#FF3250">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
+              <path d="M13 19l6-6" />
+              <path d="M2 2l6 6" />
+              <path d="M20 9l-9 9" />
+              <path d="M17 21l4-4" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">⚔️ Battle Mode</span>
+        </a>
+
+      </nav>
+
+      <!-- Bottom items -->
+      <div class="sidebar-bottom">
+        <!-- Admin หลังบ้าน -->
+        <a href="#" class="sidebar-item sidebar-admin hidden" id="nav-admin-link" onclick="showSection('adminbackend')"
+          data-tip="หลังบ้าน Admin">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">หลังบ้าน Admin</span>
+        </a>
+
+        <!-- โปรไฟล์ -->
+        <a href="#" class="sidebar-item" id="nav-profile" onclick="showSection('profile')" data-tip="โปรไฟล์">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <span class="sidebar-tooltip">โปรไฟล์</span>
+        </a>
+
+        <!-- Token Display -->
+        <div class="sidebar-token" id="nav-token-display" data-tip="Token ของฉัน">
+          <span class="sidebar-icon sidebar-token-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </span>
+          <span class="sidebar-badge" id="nav-token-count">0</span>
+          <span class="sidebar-tooltip">Token ของฉัน</span>
+        </div>
+
+
+
+        <!-- Avatar / User Menu -->
+        <div class="sidebar-avatar-wrap" id="nav-user-info">
+          <div class="sidebar-item sidebar-avatar" id="nav-avatar" onclick="toggleUserMenu()" data-tip="ข้อมูลผู้ใช้">
+            <span id="nav-avatar-text" class="sidebar-avatar-text">?</span>
+            <span class="sidebar-tooltip">ข้อมูลผู้ใช้</span>
+          </div>
+          <div class="user-menu hidden" id="user-menu">
+            <div class="user-menu-info">
+              <span id="menu-name">ชื่อ</span>
+              <span id="menu-room" class="menu-room-badge">ห้อง</span>
+            </div>
+            <div class="menu-divider"></div>
+            <button class="menu-item" onclick="showSection('profile')">👤 โปรไฟล์</button>
+            <button class="menu-item logout-item" onclick="handleLogout()">🚪 ออกจากระบบ</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar (for small screens) -->
+    <nav class="mobile-topbar" id="mobile-topbar">
+      <div class="mobile-brand">
+        <svg width="28" height="28" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="28" fill="url(#mobileLogoGrad)" />
+          <path d="M18 22l10-6 10 6v10l-10 6-10-6V22z" stroke="white" stroke-width="2" fill="none" />
+          <circle cx="28" cy="28" r="4" fill="white" />
+          <defs>
+            <linearGradient id="mobileLogoGrad" x1="0" y1="0" x2="56" y2="56">
+              <stop offset="0%" stop-color="#6C63FF" />
+              <stop offset="100%" stop-color="#3EC6E0" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="nav-title">EduToken</span>
+      </div>
+      <div class="mobile-topbar-right">
+        <div class="mobile-token-badge">
+          <span>🔥</span>
+          <span id="mobile-token-count">0</span>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="#" onclick="showSection('dashboard'); toggleMobileMenu()">🏠 หน้าหลัก</a>
+      <a href="#" onclick="showSection('leaderboard'); toggleMobileMenu()">🏆 อันดับ</a>
+      <a href="#" onclick="showSection('shop'); toggleMobileMenu()">🛒 แลกรางวัล</a>
+      <a href="#" onclick="showSection('quiz'); toggleMobileMenu()">📝 แบบทดสอบ</a>
+      <a href="#" onclick="showSection('assignment'); toggleMobileMenu()">🗂️ เช็คคะแนนงาน</a>
+      <a href="#" onclick="showSection('chat'); toggleMobileMenu()">💬 Community</a>
+      <a href="#" onclick="showSection('game'); toggleMobileMenu()">🎮 เกมประกอบคอม</a>
+      <a href="#"
+        onclick="showSection('cardgame'); toggleMobileMenu(); if(!document.getElementById('cardgame-root').dataset.loaded){initCardGame();document.getElementById('cardgame-root').dataset.loaded='1';}">🃏
+        เกมจับคู่</a>
+      <a href="#" onclick="showSection('noisegame'); toggleMobileMenu()">🎈 เกมเสียง</a>
+      <a href="#" onclick="showSection('grouping'); toggleMobileMenu()">👥 จัดกลุ่มนักเรียน</a>
+      <a href="#" onclick="showSection('battle'); toggleMobileMenu()" style="color:#FF8C90">⚔️ Battle Mode</a>
+      <a href="#" onclick="showSection('profile'); toggleMobileMenu()">👤 โปรไฟล์</a>
+      <a href="#" class="hidden" id="mobile-admin-link" onclick="showSection('adminbackend'); toggleMobileMenu()">⚙️
+        หลังบ้าน (Admin)</a>
+      <a href="#" onclick="handleLogout()">🚪 ออกจากระบบ</a>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content" id="main-content">
+
+
+      <!-- DASHBOARD SECTION -->
+      <section class="section active" id="section-dashboard">
+        <div class="container">
+
+          <!-- Welcome Banner -->
+          <div class="welcome-banner" id="welcome-banner">
+            <div class="welcome-text">
+              <p class="welcome-greeting" id="welcome-greeting">สวัสดี 👋</p>
+              <h2 class="welcome-name" id="welcome-name">นักเรียน</h2>
+              <p class="welcome-room" id="welcome-room-text">ห้อง -</p>
+            </div>
+            <div class="welcome-token-card">
+              <p class="wtc-label">โทเค้นของฉัน</p>
+              <p class="wtc-value" id="my-token-value">0</p>
+              <p class="wtc-sub">🪙 Token</p>
+            </div>
+            <div class="welcome-orb"></div>
+          </div>
+
+          <!-- Top 3 Podium -->
+          <div class="section-header">
+            <h3 class="section-title">🏆 Leaderboard</h3>
+            <span class="section-badge">Top 3</span>
+          </div>
+          <div class="podium-container" id="podium-container">
+            <!-- Generated by JS -->
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-row" id="stats-row">
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background: linear-gradient(135deg,#6C63FF,#3EC6E0)">🏅</div>
+              <div class="stat-card-info">
+                <p class="stat-card-label">อันดับของฉัน</p>
+                <p class="stat-card-value" id="my-rank-display">#-</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background: linear-gradient(135deg,#FF6B6B,#FF8E53)">🔥</div>
+              <div class="stat-card-info">
+                <p class="stat-card-label">Token สูงสุด</p>
+                <p class="stat-card-value" id="max-token-display">0</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background: linear-gradient(135deg,#00C9FF,#92FE9D)">👥</div>
+              <div class="stat-card-info">
+                <p class="stat-card-label">นักเรียนทั้งหมด</p>
+                <p class="stat-card-value" id="total-students-display">0</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background: linear-gradient(135deg,#f7971e,#FFD200)">⭐</div>
+              <div class="stat-card-info">
+                <p class="stat-card-label">เกรดของฉัน</p>
+                <p class="stat-card-value" id="my-grade-display">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grade Legend -->
+          <div class="grade-legend">
+            <h4 class="legend-title">🎨 เกณฑ์ระดับโทเค้น</h4>
+            <div class="legend-items">
+              <div class="legend-item diamond"><span class="legend-dot"></span><span>💎 Diamond 500+</span></div>
+              <div class="legend-item platinum"><span class="legend-dot"></span><span>🥇 Platinum 300-499</span></div>
+              <div class="legend-item gold"><span class="legend-dot"></span><span>🟡 Gold 150-299</span></div>
+              <div class="legend-item silver"><span class="legend-dot"></span><span>⚪ Silver 50-149</span></div>
+              <div class="legend-item bronze"><span class="legend-dot"></span><span>🟤 Bronze 1-49</span></div>
+              <div class="legend-item none"><span class="legend-dot"></span><span>⚫ Unranked 0</span></div>
+            </div>
+          </div>
+
+          <!-- Mini Leaderboard (rank 4-10) -->
+          <div class="section-header" style="margin-top:2rem">
+            <h3 class="section-title">📋 อันดับทั้งหมด</h3>
+            <div class="filter-group">
+              <select id="room-filter" class="room-select" onchange="renderLeaderboard()">
+                <option value="">ทุกห้อง</option>
+                <option value="ปวช.2/8">ปวช.2/8</option>
+                <option value="ปวช.2/9">ปวช.2/9</option>
+                <option value="ปวช.2/10">ปวช.2/10</option>
+              </select>
+            </div>
+          </div>
+          <div class="leaderboard-table" id="main-leaderboard">
+            <!-- Generated by JS -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LEADERBOARD SECTION (full page) -->
+      <section class="section" id="section-leaderboard">
+        <div class="container">
+          <div class="page-header">
+            <h2 class="page-title">🏆 กระดานอันดับ (Leaderboard)</h2>
+            <p class="page-subtitle">จัดอันดับนักเรียนตามโทเค้นสะสม</p>
+          </div>
+          <div class="filter-bar">
+            <select id="lb-room-filter" class="room-select big" onchange="renderFullLeaderboard()">
+              <option value="">🏫 ทุกห้อง</option>
+              <option value="ปวช.2/8">ปวช.2/8</option>
+              <option value="ปวช.2/9">ปวช.2/9</option>
+              <option value="ปวช.2/10">ปวช.2/10</option>
+            </select>
+            <input type="text" id="lb-search" class="lb-search" placeholder="🔍 ค้นหาชื่อ..."
+              oninput="renderFullLeaderboard()" />
+          </div>
+          <div class="leaderboard-table full" id="full-leaderboard">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME SECTION 1: PC BUILDER -->
+      <section class="section" id="section-game" style="padding-top: 1rem;">
+        <div class="container" style="max-width:1400px; padding: 0;">
+          <div class="game-wrapper"
+            style="border: none; border-radius: 12px; height: calc(100vh - 90px); min-height: 600px;">
+            <iframe src="game.html" class="game-iframe" title="PC Builder Simulator" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME SECTION 2: CARD MATCHING -->
+      <section class="section" id="section-cardgame">
+        <div class="container" style="max-width:1200px;">
+          <div class="page-header" style="text-align:center;">
+            <h2 class="page-title">🃏 มินิเกมจับคู่</h2>
+            <p class="page-subtitle">จับคู่อุปกรณ์คอมพิวเตอร์เพื่อทบทวนความจำ!</p>
+          </div>
+          <div id="cardgame-root" style="min-height:540px;"></div>
+        </div>
+      </section>
+
+      <script>
+        /* ===== CARD MATCHING GAME ===== */
+        function initCardGame() {
+          const PC_CARDS = [
+            { id: 1, icon: '🖥️', name: 'CPU', desc: 'หน่วยประมวลผลกลาง สมองของคอมพิวเตอร์' },
+            { id: 2, icon: '🟩', name: 'RAM', desc: 'หน่วยความจำชั่วคราว เก็บข้อมูลขณะใช้งาน' },
+            { id: 3, icon: '💾', name: 'HDD', desc: 'ฮาร์ดดิสก์ เก็บข้อมูลถาวรแบบจานหมุน' },
+            { id: 4, icon: '⚡', name: 'SSD', desc: 'Solid State Drive เก็บข้อมูลได้เร็วกว่า HDD' },
+            { id: 5, icon: '🎮', name: 'GPU', desc: 'การ์ดจอ ประมวลผลภาพกราฟิก 3D' },
+            { id: 6, icon: '🔌', name: 'PSU', desc: 'Power Supply จ่ายไฟฟ้าให้ทุกชิ้นส่วน' },
+            { id: 7, icon: '🗂️', name: 'Motherboard', desc: 'เมนบอร์ด แผงวงจรหลักเชื่อมต่ออุปกรณ์ทั้งหมด' },
+            { id: 8, icon: '❄️', name: 'CPU Cooler', desc: 'ระบบระบายความร้อนให้ CPU ไม่ร้อนเกิน' },
+            { id: 9, icon: '🌐', name: 'NIC', desc: 'การ์ดเน็ตเวิร์ก เชื่อมต่ออินเทอร์เน็ต/LAN' },
+            { id: 10, icon: '🔊', name: 'Sound Card', desc: 'การ์ดเสียง ประมวลผลและส่งสัญญาณเสียง' },
+            { id: 11, icon: '📺', name: 'Monitor', desc: 'จอภาพ แสดงผลจากคอมพิวเตอร์ให้ผู้ใช้มองเห็นได้' },
+            { id: 12, icon: '🗄️', name: 'Case', desc: 'ตัวถังคอมพิวเตอร์ โครงสร้างห่อหุ้มและปกป้องอุปกรณ์ภายใน' },
+          ];
+          let deck = [], flipped = [], matched = [], wrong = [], moves = 0, time = 0, started = false, lock = false, timerInterval = null;
+
+          const CMSound = {
+            ctx: null,
+            init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+            play(type) {
+              if (!window.cmSoundEnabled) return;
+              this.init();
+              if (this.ctx.state === 'suspended') this.ctx.resume();
+              const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+              osc.connect(gain); gain.connect(this.ctx.destination);
+              if (type === 'flip') {
+                osc.type = 'sine'; osc.frequency.setValueAtTime(300, now); osc.frequency.exponentialRampToValueAtTime(600, now + 0.05);
+                gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.3, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now); osc.stop(now + 0.1);
+              } else if (type === 'match') {
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1);
+                gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.4, now + 0.05); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now); osc.stop(now + 0.4);
+              } else if (type === 'mismatch') {
+                osc.type = 'square'; osc.frequency.setValueAtTime(150, now); osc.frequency.exponentialRampToValueAtTime(100, now + 0.2);
+                gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.2, now + 0.05); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now); osc.stop(now + 0.2);
+              } else if (type === 'win') {
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                  const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                  o.type = 'sine'; o.connect(g); g.connect(this.ctx.destination);
+                  o.frequency.value = f;
+                  g.gain.setValueAtTime(0, now + i * 0.1); g.gain.linearRampToValueAtTime(0.3, now + i * 0.1 + 0.05); g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.8);
+                  o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.8);
+                });
+              }
+            }
+          };
+          if (typeof window.cmSoundEnabled === 'undefined') window.cmSoundEnabled = true;
+          window.toggleCMSound = function () {
+            window.cmSoundEnabled = !window.cmSoundEnabled;
+            const btn = document.getElementById('cm-sound-btn');
+            if (btn) btn.innerHTML = window.cmSoundEnabled ? '🔊 เปิดเสียง' : '🔇 ปิดเสียง';
+          };
+
+          function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+          function buildDeck() {
+            const ic = PC_CARDS.map(c => ({ uid: 'i' + c.id, pairId: c.id, type: 'icon', content: c.icon, label: c.name }));
+            const dc = PC_CARDS.map(c => ({ uid: 'd' + c.id, pairId: c.id, type: 'desc', content: c.desc, label: c.name }));
+            return shuffle([...ic, ...dc]);
+          }
+          function fmtTime(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+          function startTimer() { if (timerInterval) return; timerInterval = setInterval(() => { time++; document.getElementById('cm-time').textContent = fmtTime(time); }, 1000); }
+          function stopTimer() { clearInterval(timerInterval); timerInterval = null; }
+
+          function render() {
+            const cSettings = (typeof loadRewardSettings === 'function') ? loadRewardSettings().cardGame : { thresh3: 18, thresh2: 26 };
+            const stars = moves <= cSettings.thresh3 ? 3 : moves <= cSettings.thresh2 ? 2 : 1;
+            const root = document.getElementById('cardgame-root');
+            root.innerHTML = `
+            <div style="background:linear-gradient(135deg,#0f1729,#1a2540);border-radius:20px;padding:20px;min-height:520px;font-family:'Prompt',sans-serif;">
+              <!-- Header -->
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="font-size:22px;">🃏</span>
+                  <span style="color:white;font-weight:700;font-size:17px;">PC Component Matching</span>
+                  <span style="background:rgba(255,255,255,.12);color:#c7d2fe;font-size:11px;padding:2px 10px;border-radius:20px;">จับคู่อุปกรณ์คอม</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:16px;">
+                  <button id="cm-sound-btn" onclick="toggleCMSound()" style="background:none;border:none;color:#a5b4fc;cursor:pointer;font-size:13px;font-family:inherit;padding:0;">${window.cmSoundEnabled ? '🔊 เปิดเสียง' : '🔇 ปิดเสียง'}</button>
+                  <span style="color:#a5b4fc;font-size:13px;" id="cm-time">00:00</span>
+                  <span style="color:#a5b4fc;font-size:13px;">🎯 <span id="cm-moves">0</span> ครั้ง</span>
+                  <button onclick="restartCardGame()" style="background:rgba(255,255,255,.1);border:none;color:white;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;">↺ เริ่มใหม่</button>
+                </div>
+              </div>
+              <!-- Progress -->
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                <div style="flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;">
+                  <div id="cm-progress-bar" style="height:100%;width:${(matched.length / PC_CARDS.length * 100)}%;background:linear-gradient(90deg,#4ade80,#22d3ee);border-radius:3px;transition:width .4s;"></div>
+                </div>
+                <span style="color:#64748b;font-size:12px;white-space:nowrap;">${matched.length}/${PC_CARDS.length} คู่</span>
+              </div>
+              <!-- Legend -->
+              <div style="display:flex;gap:18px;margin-bottom:14px;">
+                <span style="font-size:11px;color:#818cf8;display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:2px;display:inline-block;"></span>การ์ด Icon</span>
+                <span style="font-size:11px;color:#34d399;display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:linear-gradient(135deg,#065f46,#047857);border-radius:2px;display:inline-block;"></span>การ์ดคำอธิบาย</span>
+              </div>
+              <!-- Grid -->
+              <div id="cm-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;"></div>
+            </div>`;
+            renderGrid();
+            document.getElementById('cm-moves').textContent = moves;
+          }
+
+          function renderGrid() {
+            const grid = document.getElementById('cm-grid');
+            if (!grid) return;
+            grid.innerHTML = deck.map(card => {
+              const isFlipped = flipped.find(f => f.uid === card.uid) || matched.includes(card.pairId);
+              const isMch = matched.includes(card.pairId);
+              const isWrg = wrong.includes(card.uid);
+              const isIcon = card.type === 'icon';
+              const front = isIcon
+                ? `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;padding:6px;">
+                   <span style="font-size:32px;line-height:1;">${card.content}</span>
+                   <span style="color:#c7d2fe;font-size:10px;font-weight:700;text-align:center;">${card.label}</span>
+                   ${isMch ? '<span style="position:absolute;top:4px;right:6px;font-size:11px;color:#4ade80;">✓</span>' : ''}
+                 </div>`
+                : `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;padding:6px;">
+                   <span style="color:#6ee7b7;font-size:10px;font-weight:700;text-align:center;">${card.label}</span>
+                   <span style="color:#a7f3d0;font-size:9px;text-align:center;line-height:1.4;">${card.content}</span>
+                   ${isMch ? '<span style="position:absolute;top:4px;right:6px;font-size:11px;color:#4ade80;">✓</span>' : ''}
+                 </div>`;
+              const faceColor = isMch ? 'linear-gradient(135deg,rgba(6,78,59,.9),rgba(4,120,87,.8))'
+                : isWrg ? 'linear-gradient(135deg,rgba(127,29,29,.9),rgba(153,27,27,.8))'
+                  : isIcon ? 'linear-gradient(135deg,rgba(49,46,129,.9),rgba(67,56,202,.8))'
+                    : 'linear-gradient(135deg,rgba(6,78,59,.7),rgba(4,120,87,.6))';
+              const border = isMch ? '2px solid #4ade80' : isWrg ? '2px solid #f87171' : isIcon ? '2px solid rgba(99,102,241,.6)' : '2px solid rgba(52,211,153,.5)';
+              return `<div onclick="flipCard('${card.uid}')"
+              style="height:${isIcon ? '108' : '100'}px;border-radius:12px;cursor:${isMch ? 'default' : 'pointer'};perspective:600px;transform:${isWrg ? 'scale(.93)' : 'scale(1)'};transition:transform .15s;">
+              <div style="width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.4,0,.2,1);transform:${isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'};">
+                <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;background:linear-gradient(135deg,#1e3a5f,#0f2748);border:2px solid rgba(99,102,241,.3);display:flex;align-items:center;justify-content:center;">
+                  <span style="font-size:26px;opacity:.5;">❓</span>
+                </div>
+                <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);border-radius:12px;border:${border};background:${faceColor};overflow:hidden;box-shadow:${isMch ? '0 0 14px rgba(74,222,128,.3)' : 'none'};">
+                  ${front}
+                </div>
+              </div>
+            </div>`;
+            }).join('');
+          }
+
+          window.flipCard = function (uid) {
+            if (lock) return;
+            const card = deck.find(c => c.uid === uid);
+            if (!card || matched.includes(card.pairId) || flipped.find(f => f.uid === uid)) return;
+            if (!started) { started = true; startTimer(); }
+
+            CMSound.play('flip');
+            flipped = [...flipped, card];
+            renderGrid();
+
+            if (flipped.length === 2) {
+              moves++;
+              document.getElementById('cm-moves').textContent = moves;
+              lock = true;
+              const [a, b] = flipped;
+              if (a.pairId === b.pairId && a.uid !== b.uid) {
+                CMSound.play('match');
+                matched = [...matched, a.pairId];
+                document.getElementById('cm-progress-bar').style.width = (matched.length / PC_CARDS.length * 100) + '%';
+                flipped = []; lock = false;
+                renderGrid();
+                if (matched.length === PC_CARDS.length) {
+                  stopTimer();
+                  CMSound.play('win');
+                  setTimeout(showWin, 600);
+                }
+              } else {
+                CMSound.play('mismatch');
+                wrong = [a.uid, b.uid];
+                renderGrid();
+                setTimeout(() => { flipped = []; wrong = []; lock = false; renderGrid(); }, 900);
+              }
+            }
+          };
+
+          function showWin() {
+            const cSettings = (typeof loadRewardSettings === 'function') ? loadRewardSettings().cardGame : { thresh3: 18, thresh2: 26, star1Token: 5, star2Token: 10, star3Token: 15, firstBonus: 0 };
+            const stars = moves <= cSettings.thresh3 ? 3 : moves <= cSettings.thresh2 ? 2 : 1;
+            const starTokenMap = { 1: cSettings.star1Token || 5, 2: cSettings.star2Token || 10, 3: cSettings.star3Token || 15 };
+            const tokensEarned = starTokenMap[stars] || stars * 5;
+
+            window.postMessage({ type: 'ADD_TOKEN', amount: tokensEarned, reason: 'มินิเกมจับคู่อุปกรณ์', icon: '🃏' }, '*');
+
+            const root = document.getElementById('cardgame-root');
+            root.innerHTML += `
+            <div id="cm-win" style="position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9999;">
+              <div style="background:linear-gradient(135deg,#1e3a5f,#312e81);border:1px solid rgba(139,92,246,.5);border-radius:20px;padding:40px 48px;text-align:center;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+                <div style="font-size:60px;margin-bottom:10px;">🏆</div>
+                <div style="color:#fbbf24;font-size:22px;font-weight:800;margin-bottom:4px;">จับคู่สำเร็จ!</div>
+                <div style="color:#94a3b8;font-size:13px;margin-bottom:20px;">คุณได้รับ <strong style="color:#fbbf24">${tokensEarned} Token</strong> จากระดับ ${stars} ดาว</div>
+                <div style="display:flex;justify-content:center;gap:20px;margin-bottom:22px;">
+                  <div style="text-align:center;"><div style="color:#a5b4fc;font-size:26px;font-weight:700;">${fmtTime(time)}</div><div style="color:#64748b;font-size:11px;">เวลา</div></div>
+                  <div style="width:1px;background:rgba(255,255,255,.1);"></div>
+                  <div style="text-align:center;"><div style="color:#a5b4fc;font-size:26px;font-weight:700;">${moves}</div><div style="color:#64748b;font-size:11px;">ครั้ง</div></div>
+                  <div style="width:1px;background:rgba(255,255,255,.1);"></div>
+                  <div style="text-align:center;"><div style="font-size:26px;">${'⭐'.repeat(stars)}</div><div style="color:#64748b;font-size:11px;">ดาว</div></div>
+                </div>
+                <button onclick="restartCardGame()" style="width:100%;padding:13px;background:linear-gradient(90deg,#4f46e5,#7c3aed);border:none;border-radius:12px;color:white;font-weight:700;font-size:15px;cursor:pointer;font-family:'Prompt',sans-serif;box-shadow:0 4px 20px rgba(99,102,241,.5);">
+                  🔄 เล่นอีกครั้ง
+                </button>
+              </div>
+            </div>`;
+          }
+
+          window.restartCardGame = function () {
+            const win = document.getElementById('cm-win');
+            if (win) win.remove();
+            deck = []; flipped = []; matched = []; wrong = []; moves = 0; time = 0; started = false; lock = false;
+            stopTimer();
+            deck = buildDeck();
+            render();
+          };
+
+          deck = buildDeck();
+          render();
+        }
+      </script>
+
+      <!-- ===== GROUPING SECTION ===== -->
+      <section class="section" id="section-grouping">
+        <div class="container" style="max-width:1400px; position: relative;">
+          <div class="page-header">
+            <h2 class="page-title">👥 ระบบสุ่มจับกลุ่ม</h2>
+            <p class="page-subtitle">นำเข้ารายชื่อแบบเจาะจง และประมวลผลการสุ่มแบบอนิเมชั่น</p>
+          </div>
+
+          <!-- Grouping Setup & Interface -->
+          <div class="grouping-main-layout">
+            <!-- Left Column: Input Data -->
+            <div class="grouping-panel">
+              <h3 class="grouping-panel-title">1. นำเข้ารายชื่อนักเรียน</h3>
+              
+              <div class="grouping-input-tabs">
+                <button class="g-tab-btn active" id="g-tab-btn-excel" onclick="switchGroupingTab('excel')">📄 นำเข้า Excel</button>
+                <button class="g-tab-btn" id="g-tab-btn-manual" onclick="switchGroupingTab('manual')">✍️ พิมพ์รายชื่อ</button>
+              </div>
+
+              <!-- Excel Input -->
+              <div id="g-tab-excel" class="g-tab-content">
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">รองรับไฟล์ .xlsx, .xls (ระบบจะอ่านข้อมูลจากคอลัมน์แรกทั้งหมด)</p>
+                <div class="file-upload-wrapper">
+                  <input type="file" id="group-excel-file" accept=".xlsx, .xls" class="g-file-input" onchange="handleGroupingExcelUpload(event)" />
+                  <label for="group-excel-file" class="g-file-label">
+                    <span style="font-size:2.5rem; margin-bottom: 10px; display:block;">📁</span>
+                    <span style="color:var(--text-main); font-weight: 500;">คลิกเพื่อเลือกไฟล์ Excel</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Manual Input -->
+              <div id="g-tab-manual" class="g-tab-content hidden">
+                <textarea id="group-manual-text" class="aq-input" rows="8" placeholder="ตัวอย่าง:&#10;สมชาย ใจดี&#10;สมหญิง รักเรียน&#10;กฤษดา พัฒนา" style="width: 100%; resize: vertical; margin-bottom: 10px;"></textarea>
+                <button class="btn-primary" onclick="loadManualNamesForGrouping()" style="width:100%;">✅ เพิ่มรายชื่อจากข้อความ</button>
+              </div>
+              
+              <div class="g-names-summary">
+                <div style="font-size: 0.95rem;">
+                  <span style="color:var(--text-muted);">จำนวนนักเรียนตอนนี้: </span>
+                  <span id="g-total-names" style="color:var(--primary); font-weight:800; font-size:1.3rem;">0</span>
+                  <span style="color:var(--text-muted);"> คน</span>
+                </div>
+                <button onclick="clearAllGroupingNames()" class="g-clear-btn" title="ล้างรายชื่อทั้งหมด">🗑️ ล้างทั้งหมด</button>
+              </div>
+
+              <!-- Name List Display -->
+              <div class="g-names-list-container" id="g-names-list">
+                <div class="empty-state" style="padding: 30px 20px;">
+                  <span style="font-size:2rem;display:block;margin-bottom:10px;opacity:0.5;">📋</span>
+                  ยังไม่มีรายชื่อนักเรียน<br>กรุณานำเข้าจากไฟล์ Excel หรือพิมพ์เพิ่มเติม
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Settings & Specific Assignment -->
+            <div class="grouping-panel">
+              <h3 class="grouping-panel-title">2. ตั้งค่าการสุ่ม & ล็อกกลุ่มเจาะจง</h3>
+              
+              <div class="g-setting-row">
+                <div style="flex:1;">
+                  <label style="display:block; margin-bottom:6px; color:var(--text-light); font-size:0.9rem;">จำนวนกลุ่มทั้งหมด</label>
+                  <input type="number" id="g-num-groups" class="aq-input" value="4" min="1" max="50" onchange="renderSpecificGroupsLockUI()" style="width: 100%; font-size: 1.1rem; text-align: center; font-weight: bold;" />
+                </div>
+              </div>
+
+              <div class="g-specific-lock-area admin-only-feature" id="g-specific-lock-area">
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">
+                  <p style="font-size:0.95rem; font-weight:600; color:#fbbf24;">📌 ระบบล็อกกลุ่มเจาะจง (Admin)</p>
+                  <button class="g-small-btn" onclick="openGroupingSpecificAssignModal()">+ เลือกคนเจาะจง</button>
+                </div>
+                
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom: 15px;">เมื่อคุณเลือกล็อกคนไว้ในกลุ่ม ระบบจะสุ่มคนที่เหลือลงในพื้นที่ว่างของแต่ละกลุ่มให้สมดุลอัตโนมัติ</p>
+
+                <!-- showing groups with their specific assigned users -->
+                <div class="g-specific-groups" id="g-specific-groups">
+                  <!-- JS Generates group lock UI -->
+                </div>
+              </div>
+
+              <div style="flex-grow: 1;"></div> <!-- Spacer -->
+
+              <button class="g-start-btn" onclick="startRandomGroupingAnimation()">
+                <div class="g-start-btn-bg"></div>
+                <span class="g-start-btn-content">
+                  <span style="font-size:1.8rem; margin-right: 8px;">🔀</span> เริ่มสุ่มจับกลุ่ม!
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fullscreen Result Animation Overlay -->
+      <div id="g-fullscreen-result" class="g-fullscreen-result hidden">
+        <!-- Confetti & Particles Canvas -->
+        <canvas id="g-particles-canvas" style="position:absolute; inset:0; pointer-events:none; z-index:1;"></canvas>
+        
+        <div class="g-result-header" style="z-index: 2;">
+          <h2 id="g-result-title" class="g-result-title">กำลังจัดเตรียมรายชื่อ...</h2>
+          <button class="g-close-result-btn" id="g-close-result-btn" onclick="closeGroupingResult()" style="display:none; transition: all 0.3s;">✕ ปิด / กลับไปหน้าตั้งค่า</button>
+        </div>
+        
+        <div class="g-result-cards-container" id="g-result-cards-container" style="z-index: 2;">
+          <!-- JS Generates animated cards here -->
+        </div>
+      </div>
+
+      <!-- Specific Assignment Modal -->
+      <div class="modal-overlay hidden" id="g-specific-modal" style="z-index: 99999;">
+        <div class="modal-content" style="max-width: 650px; background: var(--bg-main); border: 1px solid var(--border);">
+          <div class="modal-header">
+            <h3>📌 เลือกล็อกคนเข้ากลุ่มเจาะจง</h3>
+            <button class="close-btn" onclick="document.getElementById('g-specific-modal').classList.add('hidden')">✕</button>
+          </div>
+          <div class="modal-body" style="padding: 1.5rem;">
+             <div style="display:flex; gap:10px; margin-bottom:15px; align-items: center;">
+               <input type="text" id="g-specific-search" class="aq-input" placeholder="🔍 ค้นหาชื่อ..." oninput="renderSpecificModalList()" style="flex:1;">
+               <span style="color:var(--text-muted); font-size:0.9rem;">เป้าหมาย:</span>
+               <select id="g-specific-group-filter" class="aq-input" style="width: 160px; font-weight: 600;">
+                 <!-- JS generates options -->
+               </select>
+             </div>
+             <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom: 10px;">คลิกที่ชื่อเพื่อเพิ่มเข้ากลุ่มที่เลือกด้านบน (หรือคลิก ❌ เพื่อเอาออก)</p>
+             <div class="g-specific-names-list" id="g-specific-modal-list" style="max-height: 400px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+               <!-- JS Generates -->
+             </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-primary" onclick="document.getElementById('g-specific-modal').classList.add('hidden')" style="width:100%; padding: 12px; font-size: 1.1rem;">✅ เสร็จสิ้น</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ASSIGNMENT SCORE SECTION ===== -->
+      <section class="section" id="section-assignment">
+        <div class="container">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">🗂️ เช็คคะแนนงาน</h2>
+              <p class="page-subtitle">ตรวจสอบคะแนนงานที่ได้รับมอบหมาย</p>
+            </div>
+          </div>
+
+          <div id="student-assignment-content">
+            <div class="chat-loading" style="padding:40px;text-align:center" id="assign-loading">
+              <div class="chat-spinner"></div>
+              <p>กำลังดึงข้อมูล...</p>
+            </div>
+            <div id="assign-freeze-msg" class="hidden"
+              style="text-align:center;padding:40px;background:var(--card-bg);border-radius:12px;box-shadow:var(--shadow-md)">
+              <h3 style="color:var(--warning);font-size:1.5rem">🔒 คะแนนยังไม่เปิดเผยแพร่</h3>
+              <p style="color:var(--text-muted);margin-top:10px">คุณครูจะเปิดเผยคะแนนเร็วๆ นี้ กรุณารอประกาศ</p>
+            </div>
+            <div id="assign-scores-grid" class="hidden"
+              style="margin-top:20px;display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ADMIN BACKEND SECTION ===== -->
+      <section class="section" id="section-adminbackend">
+        <div class="container">
+          <div class="page-header admin-backend-header">
+            <div class="admin-header-left">
+              <div class="admin-badge-icon">⚙️</div>
+              <div>
+                <h2 class="page-title">ระบบหลังบ้าน</h2>
+                <p class="page-subtitle">จัดการโทเค้นและข้อมูลนักเรียนทั้งหมด</p>
+              </div>
+            </div>
+            <div class="admin-header-stats" id="admin-header-stats">
+              <div class="admin-stat-pill"><span id="ab-total">0</span><span>นักเรียน</span></div>
+              <div class="admin-stat-pill pill-gold"><span id="ab-total-tokens">0</span><span>Token รวม</span></div>
+            </div>
+          </div>
+
+          <!-- Admin Main Menu Dropdown -->
+          <div class="admin-section-selector" style="margin-bottom: 20px;">
+            <select id="admin-main-menu" class="aq-input"
+              style="width: 100%; font-size: 1.1rem; padding: 12px; border-radius: 12px; background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border); cursor: pointer;"
+              onchange="switchAdminPanel(this.value)">
+              <option value="student-token">👤 1. จัดการโทเค้นและนักเรียน</option>
+              <option value="shop">🛒 2. จัดการร้านแลกของรางวัล</option>
+              <option value="reward-setting">🎁 3. ตั้งค่ารางวัล Token</option>
+              <option value="quiz">📝 4. จัดการแบบทดสอบ (Quiz)</option>
+              <option value="assignment">🗂️ 5. จัดการคะแนนงาน</option>
+            </select>
+          </div>
+
+          <!-- ===== 1. ADMIN STUDENT & TOKEN MANAGEMENT ===== -->
+          <div id="admin-panel-student-token" class="admin-main-panel active">
+
+            <!-- Quick Token Actions -->
+            <div class="admin-quick-panel">
+              <h4 class="admin-section-label">⚡ จัดการโทเค้นรายคน</h4>
+              <div class="admin-quick-form">
+                <div class="aqf-select-wrap">
+                  <select id="aq-student" class="aq-input" onchange="adminFillCurrentToken()">
+                    <option value="">-- เลือกนักเรียน --</option>
+                  </select>
+                </div>
+                <input type="number" id="aq-amount" class="aq-input aq-amount" placeholder="จำนวน Token" min="0" />
+                <div class="aqf-actions">
+                  <button class="aqf-btn aqf-set" onclick="adminQuickSet()">✅ ตั้งค่า</button>
+                  <button class="aqf-btn aqf-add" onclick="adminQuickAdd()">➕ เพิ่ม</button>
+                  <button class="aqf-btn aqf-sub" onclick="adminQuickSub()">➖ ลด</button>
+                  <button class="aqf-btn aqf-reset" onclick="adminQuickReset()">🔄 รีเซ็ต</button>
+                </div>
+              </div>
+              <div class="aq-current-info" id="aq-current-info"></div>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="admin-bulk-panel">
+              <h4 class="admin-section-label">🔧 จัดการกลุ่ม</h4>
+              <div class="admin-bulk-row">
+                <select id="bulk-room" class="aq-input" style="flex:1;max-width:200px">
+                  <option value="">ทุกห้อง</option>
+                  <option value="ปวช.2/5">ปวช.2/5</option>
+                  <option value="ปวช.2/6">ปวช.2/6</option>
+                  <option value="ปวช.2/7">ปวช.2/7</option>
+                </select>
+                <input type="number" id="bulk-amount" class="aq-input aq-amount" placeholder="จำนวน Token" min="0"
+                  style="max-width:160px" />
+                <button class="aqf-btn aqf-add" onclick="adminBulkAdd()">➕ เพิ่มทุกคนในห้อง</button>
+                <button class="aqf-btn aqf-reset" onclick="adminBulkReset()">🔄 รีเซ็ตทั้งห้อง</button>
+              </div>
+            </div>
+
+            <!-- Search & Filter for table -->
+            <div class="admin-table-header">
+              <h4 class="admin-section-label">📋 รายชื่อนักเรียนทั้งหมด</h4>
+              <div class="admin-table-filters">
+                <select id="ab-room-filter" class="aq-input" onchange="renderAdminTable()">
+                  <option value="">ทุกห้อง</option>
+                  <option value="ปวช.2/5">ปวช.2/5</option>
+                  <option value="ปวช.2/6">ปวช.2/6</option>
+                  <option value="ปวช.2/7">ปวช.2/7</option>
+                </select>
+                <input type="text" id="ab-search" class="lb-search" placeholder="🔍 ค้นหาชื่อ..."
+                  oninput="renderAdminTable()" style="max-width:220px" />
+                <select id="ab-sort" class="aq-input" onchange="renderAdminTable()">
+                  <option value="tokens-desc">Token สูง → ต่ำ</option>
+                  <option value="tokens-asc">Token ต่ำ → สูง</option>
+                  <option value="name">ชื่อ A-Z</option>
+                  <option value="room">ห้องเรียน</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Admin Student Table -->
+            <div class="admin-table-wrapper">
+              <div class="admin-table" id="admin-student-table">
+                <!-- Generated by JS -->
+              </div>
+            </div>
+
+            <!-- Export/Danger Zone -->
+            <div class="admin-danger-zone">
+              <h4 class="admin-section-label" style="color:var(--danger)">⚠️ Danger Zone</h4>
+              <div class="admin-bulk-row">
+                <button class="aqf-btn aqf-reset" onclick="adminResetAllTokens()"
+                  style="background:linear-gradient(135deg,#FF5252,#D32F2F)">💣 รีเซ็ตโทเค้นทุกคน</button>
+                <button class="aqf-btn" onclick="adminExportCSV()"
+                  style="background:linear-gradient(135deg,#388E3C,#00C853)">📥 Export CSV</button>
+              </div>
+            </div>
+          </div> <!-- End of admin-panel-student-token -->
+
+          <!-- ===== 2. ADMIN SHOP MANAGEMENT ===== -->
+          <div class="admin-shop-panel admin-main-panel" id="admin-panel-shop" style="display:none;">
+            <div class="admin-shop-header">
+              <div>
+                <h4 class="admin-section-label">🛒 จัดการร้านแลกของรางวัล</h4>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px">ตรวจสอบคำขอแลก และจัดการสินค้าในร้าน
+                </p>
+              </div>
+              <div class="admin-shop-stats" id="admin-shop-stats">
+                <div class="admin-stat-pill" style="background:rgba(255,215,64,0.1);border-color:rgba(255,215,64,0.2)">
+                  <span id="ab-pending-count" style="color:#FFD740">0</span><span>รอยืนยัน</span>
+                </div>
+                <div class="admin-stat-pill" style="background:rgba(0,230,118,0.1);border-color:rgba(0,230,118,0.2)">
+                  <span id="ab-used-count" style="color:#00E676">0</span><span>อนุมัติแล้ว</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tabs -->
+            <div class="admin-shop-tabs">
+              <button class="ast-btn active" id="ast-btn-redeem" onclick="switchAdminShopTab('redeem')">📋
+                คำขอแลกของรางวัล</button>
+              <button class="ast-btn" id="ast-btn-items" onclick="switchAdminShopTab('items')">🏪 จัดการสินค้า</button>
+            </div>
+
+            <!-- Tab: Redemption Requests -->
+            <div id="admin-shop-tab-redeem">
+              <div class="admin-redeem-filters" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <select id="ar-status-filter" class="aq-input" onchange="renderAdminRedeems()">
+                  <option value="">ทุกสถานะ</option>
+                  <option value="pending">⏳ รอการยืนยัน</option>
+                  <option value="used">✅ อนุมัติแล้ว</option>
+                  <option value="rejected">❌ ปฏิเสธ</option>
+                </select>
+                <input type="text" id="ar-search" class="lb-search" placeholder="🔍 ค้นหาชื่อนักเรียน..."
+                  oninput="renderAdminRedeems()" style="max-width:220px; flex:1;" />
+                <button class="aqf-btn aqf-add" onclick="showConfirmApproveAllModal()" style="padding:8px 14px; margin-left:auto;">✅ อนุมัติทั้งหมด</button>
+                <button class="aqf-btn aqf-reset" onclick="showConfirmRejectAllModal()" style="background:linear-gradient(135deg,#FF5252,#D32F2F); padding:8px 14px;">❌ ปฏิเสธทั้งหมด</button>
+              </div>
+              <div id="admin-redeem-list"><!-- JS --></div>
+            </div>
+
+            <!-- Tab: Manage Shop Items -->
+            <div id="admin-shop-tab-items" style="display:none">
+              <div class="admin-items-list" id="admin-items-list"><!-- JS --></div>
+              <button class="admin-add-item-btn" onclick="openAddItemModal()">➕ เพิ่มสินค้าใหม่</button>
+
+              <!-- Admin Egg Pool Section -->
+              <div class="egg-pool-admin-panel">
+                <div class="egg-pool-header">
+                  <div>
+                    <div class="egg-pool-title">🥚 จัดการกลุ่มรางวัลไข่ปริศนา</div>
+                    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">
+                      กำหนดรายการรางวัลที่สุ่มออกจากไข่</p>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                    <div class="egg-pool-cost-row">
+                      <span class="egg-pool-cost-label">🪙 ราคาไข่:</span>
+                      <input type="number" id="egg-cost-input" class="egg-pool-input" value="10000" min="1"
+                        style="width:100px" onchange="saveEggCost(this.value)" />
+                      <span class="egg-pool-cost-label">Token</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="egg-pool-list" id="egg-pool-list"><!-- JS --></div>
+                <div class="egg-pool-add-form">
+                  <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">➕ เพิ่มรางวัลลงกลุ่มไข่</p>
+                  <div class="egg-pool-add-row">
+                    <input type="text" id="egg-add-icon" class="egg-pool-input" placeholder="🎁 ไอคอน"
+                      style="width:70px;text-align:center" />
+                    <input type="text" id="egg-add-name" class="egg-pool-input" placeholder="ชื่อรางวัล"
+                      style="flex:1;min-width:120px" />
+                    <input type="text" id="egg-add-desc" class="egg-pool-input" placeholder="คำอธิบาย"
+                      style="flex:2;min-width:150px" />
+                  </div>
+                  <div class="egg-pool-add-row">
+                    <select id="egg-add-type" class="egg-pool-input" style="flex:1">
+                      <option value="token">🪙 Token</option>
+                      <option value="grade">📝 คะแนน</option>
+                      <option value="custom">🎉 รางวัลพิเศษ</option>
+                    </select>
+                    <input type="number" id="egg-add-value" class="egg-pool-input" placeholder="มูลค่า (Token/คะแนน)"
+                      style="width:130px" />
+                    <input type="number" id="egg-add-weight" class="egg-pool-input" placeholder="น้ำหนักสุ่ม"
+                      title="น้ำหนักสุ่ม: ยิ่งมาก ยิ่งออกบ่อย" style="width:120px" value="10" min="1" />
+                    <button class="egg-pool-btn-add" onclick="adminAddEggPoolItem()">✅ เพิ่ม</button>
+                  </div>
+                  <p style="font-size:0.72rem;color:var(--text-muted)">💡 น้ำหนักสุ่ม: ยิ่งมากยิ่งออกบ่อย เช่น 10=ปกติ,
+                    1=หายากมาก</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 3. ADMIN REWARD SETTINGS ===== -->
+          <div class="admin-reward-panel admin-main-panel" id="admin-panel-reward-setting" style="display:none;">
+            <div class="admin-shop-header">
+              <div>
+                <h4 class="admin-section-label">🎁 ตั้งค่ารางวัล Token</h4>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px">กำหนดจำนวน Token
+                  ที่นักเรียนได้รับจากการเล่น Quiz และมินิเกม</p>
+              </div>
+              <button class="aqf-btn aqf-set" onclick="saveRewardSettings()" style="min-width:120px;height:38px">
+                💾 บันทึกการตั้งค่า
+              </button>
+            </div>
+
+            <!-- Reward Sub-tabs -->
+            <div class="admin-shop-tabs">
+              <button class="ast-btn active" id="art-btn-quiz" onclick="switchAdminRewardTab('quiz')">📝 Quiz</button>
+              <button class="ast-btn" id="art-btn-cardgame" onclick="switchAdminRewardTab('cardgame')">🃏
+                เกมจับคู่</button>
+              <button class="ast-btn" id="art-btn-pcgame" onclick="switchAdminRewardTab('pcgame')">🎮
+                เกมประกอบคอม</button>
+            </div>
+
+            <!-- Tab: Quiz Rewards -->
+            <div id="admin-reward-tab-quiz">
+              <div class="reward-settings-grid">
+                <div class="reward-setting-card">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">🪙</span>
+                    <div>
+                      <div class="rsc-title">Token ต่อข้อที่ตอบถูก (Default)</div>
+                      <div class="rsc-desc">ใช้เมื่อคำถามไม่ได้กำหนด Token เอง</div>
+                    </div>
+                  </div>
+                  <div class="rsc-input-row">
+                    <input type="number" id="rs-quiz-default-token" class="aq-input rsc-input" value="10" min="0"
+                      max="1000" />
+                    <span class="rsc-unit">Token / ข้อ</span>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">🎉</span>
+                    <div>
+                      <div class="rsc-title">โบนัสเล่น Quiz ครั้งแรก</div>
+                      <div class="rsc-desc">Token พิเศษสำหรับการทำ Quiz หมวดหมู่ใดๆ ครั้งแรก</div>
+                    </div>
+                  </div>
+                  <div class="rsc-input-row">
+                    <input type="number" id="rs-quiz-first-bonus" class="aq-input rsc-input" value="5" min="0"
+                      max="500" />
+                    <span class="rsc-unit">Token (โบนัส)</span>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">🔄</span>
+                    <div>
+                      <div class="rsc-title">Token เมื่อทำ Quiz ซ้ำ</div>
+                      <div class="rsc-desc">หากตอบถูกข้อที่เคยทำไปแล้ว จะได้กี่ % ของ Token ปกติ</div>
+                    </div>
+                  </div>
+                  <div class="rsc-input-row">
+                    <input type="number" id="rs-quiz-retry-pct" class="aq-input rsc-input" value="0" min="0"
+                      max="100" />
+                    <span class="rsc-unit">% ของ Token ปกติ</span>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card rsc-full">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">🗑️</span>
+                    <div>
+                      <div class="rsc-title">รีเซ็ตประวัติ Quiz ของนักเรียน</div>
+                      <div class="rsc-desc">ล้างบันทึกว่าข้อไหนเคยทำไปแล้ว เพื่อให้นักเรียนทำซ้ำได้รับ Token ใหม่</div>
+                    </div>
+                  </div>
+                  <div class="admin-bulk-row" style="margin-top:12px;flex-wrap:wrap;gap:10px">
+                    <select id="rs-quiz-reset-student" class="aq-input" style="flex:1;min-width:180px">
+                      <option value="">-- เลือกนักเรียน (ว่าง = ทุกคน) --</option>
+                    </select>
+                    <button class="aqf-btn aqf-reset" onclick="adminResetQuizProgress()" style="white-space:nowrap">
+                      🔄 รีเซ็ตประวัติ Quiz
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Card Game Rewards -->
+            <div id="admin-reward-tab-cardgame" style="display:none">
+              <div class="reward-settings-grid">
+                <div class="reward-setting-card">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">⭐</span>
+                    <div>
+                      <div class="rsc-title">Token เมื่อได้ 1 ดาว</div>
+                      <div class="rsc-desc">เกินกว่า 26 ครั้ง (หลายครั้งมาก)</div>
+                    </div>
+                  </div>
+                  <div class="rsc-input-row">
+                    <input type="number" id="rs-card-star1" class="aq-input rsc-input" value="5" min="0" max="1000" />
+                    <span class="rsc-unit">Token</span>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">⭐⭐</span>
+                    <div>
+                      <div class="rsc-title">Token เมื่อได้ 2 ดาว</div>
+                      <div class="rsc-desc">19-26 ครั้ง (ดีพอสมควร)</div>
+                    </div>
+                  </div>
+                  <div class="rsc-input-row">
+                    <input type="number" id="rs-card-star2" class="aq-input rsc-input" value="10" min="0" max="1000" />
+                    <span class="rsc-unit">Token</span>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">⭐⭐⭐</span>
+                    <div>
+                      <div class="rsc-title">Token เมื่อได้ 3 ดาว</div>
+                      <div class="rsc-desc">≤ 18 ครั้ง (ยอดเยี่ยม!)</div>
+                    </div>
+                  </div>
+                  <div class="rsc-input-row">
+                    <input type="number" id="rs-card-star3" class="aq-input rsc-input" value="15" min="0" max="1000" />
+                    <span class="rsc-unit">Token</span>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">🎉</span>
+                    <div>
+                      <div class="rsc-title">โบนัสเล่นครั้งแรก</div>
+                      <div class="rsc-desc">Token พิเศษสำหรับการเล่นเกมจับคู่ครั้งแรกเท่านั้น</div>
+                    </div>
+                  </div>
+                  <div class="rsc-input-row">
+                    <input type="number" id="rs-card-first-bonus" class="aq-input rsc-input" value="0" min="0"
+                      max="500" />
+                    <span class="rsc-unit">Token (โบนัส)</span>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card rsc-full">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">🔢</span>
+                    <div>
+                      <div class="rsc-title">เกณฑ์จำนวนครั้งสำหรับดาว</div>
+                      <div class="rsc-desc">ตั้งค่าเส้นแบ่งจำนวนครั้งที่พลิกไพ่ สำหรับ 3 ดาว / 2 ดาว</div>
+                    </div>
+                  </div>
+                  <div class="admin-bulk-row" style="margin-top:12px;gap:16px;flex-wrap:wrap;align-items:center">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <span style="color:var(--text-muted);font-size:0.85rem;white-space:nowrap">3 ดาว ≤</span>
+                      <input type="number" id="rs-card-thresh3" class="aq-input rsc-input" value="18" min="1"
+                        max="100" />
+                      <span style="color:var(--text-muted);font-size:0.85rem">ครั้ง</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <span style="color:var(--text-muted);font-size:0.85rem;white-space:nowrap">2 ดาว ≤</span>
+                      <input type="number" id="rs-card-thresh2" class="aq-input rsc-input" value="26" min="1"
+                        max="200" />
+                      <span style="color:var(--text-muted);font-size:0.85rem">ครั้ง</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: PC Builder Game Rewards -->
+            <div id="admin-reward-tab-pcgame" style="display:none">
+              <div class="reward-settings-grid">
+                <div class="reward-setting-card rsc-full">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">🎮</span>
+                    <div>
+                      <div class="rsc-title">เกมประกอบคอมพิวเตอร์ (iframe)</div>
+                      <div class="rsc-desc">เกมนี้ส่งรางวัล Token ผ่านระบบ postMessage</div>
+                    </div>
+                  </div>
+                  <div
+                    style="background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);border-radius:12px;padding:14px 16px;margin-top:12px;">
+                    <p style="color:var(--text-muted);font-size:0.85rem;margin:0 0 10px 0">⚙️ ระบบรับ Token จาก
+                      game.html
+                      ผ่าน <code>postMessage</code> ปัจจุบันการตั้งค่าถูกกำหนดใน game.html โดยตรง</p>
+                    <div class="admin-bulk-row" style="flex-wrap:wrap;gap:10px">
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <label style="color:var(--text-light);font-size:0.9rem">รับ Token จากเกมนี้:</label>
+                        <label class="rs-toggle-wrap">
+                          <input type="checkbox" id="rs-pcgame-enabled" checked onchange="savePCGameToggle(this)" />
+                          <span class="rs-toggle-slider"></span>
+                        </label>
+                        <span id="rs-pcgame-status" style="color:var(--success);font-size:0.85rem">✅ เปิดใช้งาน</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reward-setting-card rsc-full">
+                  <div class="rsc-header">
+                    <span class="rsc-icon">📊</span>
+                    <div>
+                      <div class="rsc-title">Token ที่นักเรียนได้รับล่าสุดจากมินิเกม</div>
+                      <div class="rsc-desc">ประวัติย่อการได้รับ Token 10 รายการล่าสุด</div>
+                    </div>
+                  </div>
+                  <div id="rs-token-log" style="margin-top:12px;max-height:260px;overflow-y:auto">
+                    <div style="text-align:center;padding:1rem;color:var(--text-muted)">กำลังโหลด...</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 4. ADMIN QUIZ MANAGEMENT ===== -->
+          <div class="admin-quiz-panel admin-main-panel" id="admin-panel-quiz" style="display:none;">
+            <div class="admin-shop-header">
+              <div>
+                <h4 class="admin-section-label">📝 จัดการแบบทดสอบ (Quiz)</h4>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px">เพิ่ม แก้ไข ลบ คำถาม
+                  และจัดหมวดหมู่แบบทดสอบ</p>
+              </div>
+              <div class="admin-shop-stats">
+                <div class="admin-stat-pill" style="background:rgba(108,99,255,0.1);border-color:rgba(108,99,255,0.2)">
+                  <span id="ab-quiz-count" style="color:#9B95FF">0</span><span>คำถาม</span>
+                </div>
+                <div class="admin-stat-pill" style="background:rgba(62,198,224,0.1);border-color:rgba(62,198,224,0.2)">
+                  <span id="ab-quiz-cat-count" style="color:#3EC6E0">0</span><span>หมวดหมู่</span>
+                </div>
+              </div>
+            </div>
+            <!-- Quiz Sub-tabs -->
+            <div class="admin-shop-tabs">
+              <button class="ast-btn active" id="aqt-btn-questions" onclick="switchAdminQuizTab('questions')">❓
+                คำถามทั้งหมด</button>
+              <button class="ast-btn" id="aqt-btn-categories" onclick="switchAdminQuizTab('categories')">🗂️
+                หมวดหมู่</button>
+            </div>
+            <!-- Tab: All Questions -->
+            <div id="admin-quiz-tab-questions">
+              <div class="admin-quiz-filter-bar">
+                <select id="aq-cat-filter" class="aq-input" onchange="renderAdminQuizList()" style="min-width:160px">
+                  <option value="">ทุกหมวดหมู่</option>
+                </select>
+                <input type="text" id="aq-q-search" class="lb-search" placeholder="🔍 ค้นหาคำถาม..."
+                  oninput="renderAdminQuizList()" style="max-width:240px" />
+                <button class="admin-add-item-btn" onclick="openQuizQuestionModal()" style="margin:0">➕
+                  เพิ่มคำถาม</button>
+              </div>
+              <div id="admin-quiz-list"><!-- JS --></div>
+            </div>
+            <!-- Tab: Categories -->
+            <div id="admin-quiz-tab-categories" style="display:none">
+              <div class="admin-quiz-filter-bar">
+                <button class="admin-add-item-btn" onclick="openQuizCategoryModal()" style="margin:0">➕
+                  เพิ่มหมวดหมู่</button>
+              </div>
+              <div id="admin-quiz-cat-list"><!-- JS --></div>
+            </div>
+          </div>
+
+          <!-- ===== 5. ADMIN ASSIGNMENT MANAGEMENT ===== -->
+          <div class="admin-assignment-panel admin-main-panel" id="admin-panel-assignment"
+            style="margin-top:20px;background:var(--card-bg);border-radius:12px;padding:24px;border:1px solid var(--border); display:none;">
+            <div class="admin-shop-header"
+              style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:15px">
+              <div>
+                <h4 class="admin-section-label">🗂️ จัดการคะแนนงาน</h4>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px">เพิ่ม/ลบ หัวข้องาน, กรอกคะแนน
+                  และเปิด-ปิดการเผยแพร่คะแนน</p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="aqf-btn" id="btn-publish-assignment" onclick="togglePublishAssignment()"
+                  style="background:var(--warning);color:#fff">
+                  ⏳ กำลังโหลดสถานะ...
+                </button>
+                <button class="admin-add-item-btn" onclick="openAssignmentColumnModal()" style="margin:0">➕
+                  เพิ่มหัวข้องาน</button>
+                <button class="admin-add-item-btn" onclick="exportAssignmentToExcel()"
+                  style="margin:0;background:var(--success);border-color:var(--success);">📊
+                  Export Excel</button>
+              </div>
+            </div>
+
+            <div style="margin-top:16px; display:flex; gap:10px; align-items:center;">
+              <span style="font-size:0.9rem;font-weight:600;">เลือกลงคะแนนของห้อง: </span>
+              <select id="admin-assign-room-filter" class="aq-input" onchange="renderAdminAssignmentTable()"
+                style="max-width:200px">
+                <option value="">ทุกห้อง</option>
+                <option value="ปวช.2/8">ปวช.2/8</option>
+                <option value="ปวช.2/9">ปวช.2/9</option>
+                <option value="ปวช.2/10">ปวช.2/10</option>
+              </select>
+            </div>
+
+            <div style="overflow-x:auto; margin-top:16px;">
+              <table class="assignment-data-table" id="admin-assignment-table" style="width:100%;min-width:600px">
+                <thead>
+                  <tr id="admin-assignment-thead-row">
+                    <th style="text-align:left">ชื่อนักเรียน</th>
+                    <th style="width:100px;text-align:center">ห้อง</th>
+                    <!-- JS Generates Topic Columns here -->
+                  </tr>
+                </thead>
+                <tbody id="admin-assignment-tbody">
+                  <!-- JS Generates Rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+      <!-- ===== CHAT COMMUNITY SECTION ===== -->
+      <section class="section" id="section-chat">
+        <div class="container">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">💬 Community Chat</h2>
+              <p class="page-subtitle">พูดคุยแลกเปลี่ยนความเห็นกับเพื่อนๆ แบบ Real-time</p>
+            </div>
+            <div class="chat-header-right">
+              <div class="chat-online-badge" id="chat-online-badge">
+                <span class="chat-online-dot"></span>
+                <span id="chat-online-count">0</span> ออนไลน์
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-layout">
+            <!-- Sidebar: rooms & online users -->
+            <div class="chat-sidebar">
+              <div class="chat-sidebar-section">
+                <h4 class="chat-sidebar-title">📢 ห้องสนทนา</h4>
+                <div class="chat-room-list" id="chat-room-list">
+                  <button class="chat-room-btn active" id="room-btn-general" onclick="switchChatRoom('general')">
+                    <span class="crb-icon">#</span>
+                    <span class="crb-name">ทั่วไป</span>
+                    <span class="crb-badge hidden" id="room-badge-general">0</span>
+                  </button>
+                  <button class="chat-room-btn" id="room-btn-study" onclick="switchChatRoom('study')">
+                    <span class="crb-icon">📚</span>
+                    <span class="crb-name">การเรียน</span>
+                    <span class="crb-badge hidden" id="room-badge-study">0</span>
+                  </button>
+                  <button class="chat-room-btn" id="room-btn-token" onclick="switchChatRoom('token')">
+                    <span class="crb-icon">🪙</span>
+                    <span class="crb-name">Token & Shop</span>
+                    <span class="crb-badge hidden" id="room-badge-token">0</span>
+                  </button>
+                  <button class="chat-room-btn" id="room-btn-game" onclick="switchChatRoom('game')">
+                    <span class="crb-icon">🎮</span>
+                    <span class="crb-name">เกม</span>
+                    <span class="crb-badge hidden" id="room-badge-game">0</span>
+                  </button>
+                </div>
+              </div>
+              <div class="chat-sidebar-section">
+                <h4 class="chat-sidebar-title">👥 ออนไลน์</h4>
+                <div class="chat-online-list" id="chat-online-list"><!-- JS --></div>
+              </div>
+            </div>
+
+            <!-- Main chat area -->
+            <div class="chat-main">
+              <!-- Room header -->
+              <div class="chat-room-header">
+                <div class="chat-room-info">
+                  <span class="chat-room-icon" id="chat-current-icon">#</span>
+                  <div>
+                    <p class="chat-room-name" id="chat-current-room">ทั่วไป</p>
+                    <p class="chat-room-desc" id="chat-current-desc">ห้องสนทนาทั่วไป</p>
+                  </div>
+                </div>
+                <button class="chat-clear-btn" onclick="confirmClearChat()" id="chat-clear-btn"
+                  title="Admin: ล้าง Chat">🗑️</button>
+              </div>
+
+              <!-- Messages -->
+              <div class="chat-messages" id="chat-messages">
+                <div class="chat-loading">
+                  <div class="chat-spinner"></div>
+                  <p>กำลังโหลด...</p>
+                </div>
+              </div>
+
+              <!-- Typing indicator -->
+              <div class="chat-typing-area" id="chat-typing-area"></div>
+
+              <!-- Input bar -->
+              <div class="chat-input-bar">
+                <div class="chat-emoji-row" id="chat-emoji-row">
+                  <button class="chat-emoji-btn" onclick="insertEmoji('😄')">😄</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('🔥')">🔥</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('👍')">👍</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('❤️')">❤️</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('😂')">😂</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('🎉')">🎉</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('😎')">😎</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('🤔')">🤔</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('💯')">💯</button>
+                  <button class="chat-emoji-btn" onclick="insertEmoji('🪙')">🪙</button>
+                </div>
+                <div class="chat-input-row">
+                  <div class="chat-avatar-mini" id="chat-avatar-mini">?</div>
+                  <input type="text" id="chat-input" class="chat-input" placeholder="พิมพ์ข้อความ..." maxlength="300"
+                    onkeydown="handleChatKey(event)" oninput="handleChatTyping()" autocomplete="off" />
+                  <button class="chat-emoji-toggle" onclick="toggleEmojiRow()" title="Emoji">😊</button>
+                  <button class="chat-send-btn" onclick="sendChatMessage()" id="chat-send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="22" y1="2" x2="11" y2="13" />
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="chat-char-count" id="chat-char-count">0/300</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE SECTION -->
+      <section class="section" id="section-profile">
+        <div class="container">
+          <div class="page-header">
+            <h2 class="page-title">👤 โปรไฟล์ของฉัน</h2>
+            <p class="page-subtitle">ข้อมูลส่วนตัวและสถิติการเรียน</p>
+          </div>
+          <div class="profile-grid">
+            <div class="profile-card">
+              <!-- Avatar Upload Wrapper -->
+              <div class="avatar-upload-wrap" id="avatar-upload-wrap">
+                <div class="profile-avatar-big" id="profile-avatar-big">😄</div>
+                <label class="avatar-upload-overlay" for="avatar-file-input" id="avatar-upload-overlay">
+                  <span class="overlay-icon">📷</span>
+                  <span class="overlay-text">เปลี่ยนรูป</span>
+                </label>
+                <button class="avatar-remove-btn" id="avatar-remove-btn" onclick="removeAvatar()"
+                  title="ลบรูปโปรไฟล์">✕</button>
+                <input type="file" id="avatar-file-input" accept="image/*" onchange="handleAvatarUpload(event)"
+                  style="display:none" />
+              </div>
+
+              <h3 class="profile-nickname" id="profile-nickname">ชื่อเล่น</h3>
+              <p class="profile-fullname" id="profile-fullname">ชื่อ-นามสกุล</p>
+              <div class="profile-room-badge" id="profile-room-badge">ห้อง</div>
+              <div class="profile-grade-badge" id="profile-grade-badge">Unranked</div>
+            </div>
+            <div class="profile-stats-card">
+              <h4 class="profile-stats-title">📊 สถิติของฉัน</h4>
+              <div class="profile-stat-row">
+                <span class="psr-label">🪙 โทเค้นสะสม</span>
+                <span class="psr-value" id="ps-token">0</span>
+              </div>
+              <div class="profile-stat-row">
+                <span class="psr-label">🏅 อันดับปัจจุบัน</span>
+                <span class="psr-value" id="ps-rank">#-</span>
+              </div>
+              <div class="profile-stat-row">
+                <span class="psr-label">📱 เบอร์โทร</span>
+                <span class="psr-value" id="ps-phone">-</span>
+              </div>
+              <div class="profile-stat-row">
+                <span class="psr-label">📧 อีเมล</span>
+                <span class="psr-value" id="ps-email">-</span>
+              </div>
+              <div class="profile-stat-row">
+                <span class="psr-label">🏫 ห้องเรียน</span>
+                <span class="psr-value" id="ps-room">-</span>
+              </div>
+              <div class="profile-progress-section">
+                <div class="progress-header">
+                  <span>ความคืบหน้าสู่เกรดถัดไป</span>
+                  <span id="progress-label">0 / 50</span>
+                </div>
+                <div class="progress-bar-outer">
+                  <div class="progress-bar-inner" id="progress-bar-inner" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin shortcut (shown when admin logged in) -->
+          <div class="admin-panel hidden" id="admin-panel">
+            <h4 class="admin-title">⚙️ ทางลัดสู่หลังบ้าน</h4>
+            <p class="admin-hint">คุณเข้าสู่ระบบในฐานะ Admin</p>
+            <button class="btn-admin" onclick="showSection('adminbackend')" style="margin-top:10px">🚀
+              ไปที่ระบบหลังบ้าน</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== QUIZ SECTION ===== -->
+      <section class="section" id="section-quiz">
+        <div class="container">
+          <div class="page-header">
+            <h2 class="page-title">📝 แบบทดสอบ</h2>
+            <p class="page-subtitle">ทำแบบทดสอบ รับ Token เพิ่มพูนความรู้!</p>
+          </div>
+
+          <!-- Quiz Home: Category List -->
+          <div id="quiz-home">
+            <div class="quiz-stats-bar" id="quiz-stats-bar">
+              <div class="quiz-stat-pill">
+                <span id="quiz-stat-done">0</span>
+                <span>ทำแล้ว</span>
+              </div>
+              <div class="quiz-stat-pill quiz-stat-token">
+                <span id="quiz-stat-token">0</span>
+                <span>Token จาก Quiz</span>
+              </div>
+            </div>
+            <div class="quiz-categories-label">🗂️ เลือกหมวดหมู่</div>
+            <div class="quiz-category-grid" id="quiz-category-grid">
+              <!-- JS rendered -->
+            </div>
+            <div class="quiz-empty-state hidden" id="quiz-no-categories">
+              <span>📭</span>
+              <p>ยังไม่มีแบบทดสอบ<br><small>Admin จะเพิ่มแบบทดสอบเร็วๆ นี้</small></p>
+            </div>
+          </div>
+
+          <!-- Quiz Play Area (hidden by default) -->
+          <div id="quiz-play-area" class="hidden">
+            <!-- JS rendered -->
+          </div>
+
+          <!-- Quiz Result (hidden by default) -->
+          <div id="quiz-result-area" class="hidden">
+            <!-- JS rendered -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SHOP SECTION ===== -->
+      <section class="section" id="section-shop">
+        <div class="container">
+          <div class="page-header">
+            <h2 class="page-title">🛒 ร้านแลกของรางวัล</h2>
+            <p class="page-subtitle">ใช้ Token สะสมแลกรับของรางวัลสุดพิเศษ!</p>
+          </div>
+
+          <!-- My Token Balance -->
+          <div class="shop-balance-bar" id="shop-balance-bar">
+            <div class="sbb-left">
+              <span class="sbb-fire">🔥</span>
+              <div>
+                <p class="sbb-label">Token ของฉัน</p>
+                <p class="sbb-value" id="shop-my-tokens">0</p>
+              </div>
+            </div>
+            <div class="sbb-right">
+              <span class="sbb-hint">เลือกของรางวัลที่ต้องการด้านล่าง</span>
+              <button class="sbb-history-btn" onclick="showRedeemHistory()">📋 ประวัติการแลก</button>
+            </div>
+          </div>
+
+          <!-- Mystery Egg Card Banner -->
+          <div id="mystery-egg-shop-card"></div>
+
+          <!-- Reward Items Grid -->
+          <div class="shop-grid" id="shop-grid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Redemption History Panel -->
+          <div class="shop-history-panel hidden" id="shop-history-panel">
+            <div class="shp-header">
+              <h3>📋 ประวัติการแลกของรางวัล</h3>
+              <button onclick="hideRedeemHistory()" class="shp-close">✕</button>
+            </div>
+            <div id="shop-history-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BATTLE MODE SECTION ===== -->
+      <section class="section" id="section-battle">
+        <div class="container">
+          <!-- Header -->
+          <div class="page-header">
+            <h2 class="page-title" style="background:linear-gradient(135deg,#FF3250,#FF8C42,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">⚔️ Battle Mode</h2>
+            <p class="page-subtitle">แข่งขันตอบคำถามแบบตัวต่อตัว สู้จนได้แชมป์!</p>
+          </div>
+
+          <!-- Battle Content (JS rendered) -->
+          <div id="battle-content">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- NOISE GAME SECTION -->
+      <section class="section" id="section-noisegame" style="padding-top: 0.5rem;">
+        <div class="container">
+          <!-- Header -->
+          <div class="noisegame-header" style="margin-bottom: 1rem;">
+            <h2 class="noisegame-title" style="font-size: 1.8rem;">🎈 เกมลูกโป่งเสียง</h2>
+            <p class="noisegame-subtitle" style="font-size: 0.9rem;">เสียงดังเกินกำหนด = ลูกโป่งแตก! 💥</p>
+            <div id="ng-role-badge" class="ng-role-badge" style="display:none; margin-top: 4px;"></div>
+          </div>
+
+          <!-- Viewer notice (shown for non-admin) -->
+          <div class="ng-viewer-notice" id="ng-viewer-notice" style="display:none">
+            <span class="ng-viewer-icon">📺</span>
+            <div>
+              <strong>โหมดผู้ชม</strong>
+              <span>ลูกโป่งจะขยับตามระดับเสียงของครูในห้อง รอชมการแข่งขันได้เลย!</span>
+            </div>
+          </div>
+
+          <!-- Controls Panel (Admin only) -->
+          <div class="noisegame-controls" id="ng-controls-panel">
+            <div class="noisegame-ctrl-group">
+              <label class="noisegame-label">🏫 เลือกห้องเรียน</label>
+              <div class="noisegame-room-btns" id="ng-room-btns">
+                <button class="ng-room-btn active" onclick="ngSelectRoom('all')" id="ng-room-all">ทุกห้อง</button>
+                <button class="ng-room-btn" onclick="ngSelectRoom('ปวช.2/8')" id="ng-room-1">ปวช.2/8</button>
+                <button class="ng-room-btn" onclick="ngSelectRoom('ปวช.2/9')" id="ng-room-2">ปวช.2/9</button>
+                <button class="ng-room-btn" onclick="ngSelectRoom('ปวช.2/10')" id="ng-room-3">ปวช.2/10</button>
+              </div>
+            </div>
+            <div class="noisegame-ctrl-group">
+              <label class="noisegame-label">🔊 ระดับเสียงที่ลูกโป่งแตก: <span id="ng-db-val">65</span> dB</label>
+              <input type="range" id="ng-db-slider" min="10" max="100" value="65" class="ng-slider"
+                oninput="ngUpdateDbLabel(this.value)">
+              <div class="ng-slider-labels"><span>เบา 10dB</span><span>ดัง 100dB</span></div>
+            </div>
+            <div class="noisegame-ctrl-group noisegame-ctrl-btns">
+              <button class="ng-btn-start" id="ng-btn-start" onclick="ngStart()">🎙️ เริ่มเกม</button>
+              <button class="ng-btn-reset" onclick="ngReset()">🔄 รีเซ็ต</button>
+            </div>
+          </div>
+
+          <!-- Mic Meter -->
+          <div class="ng-meter-wrap" id="ng-meter-wrap">
+            <div class="ng-meter-bar-bg">
+              <div class="ng-meter-bar" id="ng-meter-bar"></div>
+            </div>
+            <span class="ng-meter-label" id="ng-meter-label">0 dB</span>
+            <div class="ng-status" id="ng-status">⏳ กำลังโหลด...</div>
+          </div>
+
+          <!-- Balloons Grid -->
+          <div class="ng-balloons-grid" id="ng-balloons-grid">
+            <!-- Generated by JS -->
+          </div>
+
+          <!-- Score Board -->
+          <div class="ng-scoreboard" id="ng-scoreboard">
+            <div class="ng-score-item">
+              <span class="ng-score-num" id="ng-alive-count">0</span>
+              <span class="ng-score-label">🎈 ยังอยู่</span>
+            </div>
+            <div class="ng-score-item">
+              <span class="ng-score-num" id="ng-popped-count">0</span>
+              <span class="ng-score-label">💥 แตกแล้ว</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /main-content -->
+  </div><!-- /dashboard-wrapper -->
+
+  <!-- ===== REDEEM CONFIRM MODAL ===== -->
+  <div class="modal-overlay hidden" id="redeem-modal-overlay" onclick="closeRedeemModal(event)">
+    <div class="redeem-modal" id="redeem-modal">
+      <div class="redeem-modal-header">
+        <span id="redeem-modal-icon" style="font-size:3rem">🎁</span>
+        <h3 id="redeem-modal-title">ยืนยันการแลก</h3>
+        <p id="redeem-modal-desc" class="redeem-modal-desc"></p>
+      </div>
+      <div class="redeem-modal-body">
+        <div class="redeem-cost-display">
+          <span>ราคา:</span>
+          <span id="redeem-modal-cost" class="redeem-cost-val">0 🪙</span>
+        </div>
+        <div class="redeem-after-display">
+          <span>Token คงเหลือหลังแลก:</span>
+          <span id="redeem-modal-after" class="redeem-after-val">0 🪙</span>
+        </div>
+        <div id="redeem-modal-error" class="redeem-modal-error"></div>
+        <div class="redeem-modal-btns">
+          <button class="redeem-btn-cancel" onclick="closeRedeemModal()">ยกเลิก</button>
+          <button class="redeem-btn-confirm" id="redeem-btn-confirm" onclick="confirmRedeem()">✅ ยืนยันแลก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADD/EDIT SHOP ITEM MODAL ===== -->
+  <div class="modal-overlay hidden" id="item-modal-overlay" onclick="closeItemModal(event)">
+    <div class="redeem-modal" id="item-modal" style="max-width:480px">
+      <div class="redeem-modal-header" style="flex-direction:row;justify-content:space-between;align-items:center">
+        <h3 id="item-modal-title" style="font-size:1.1rem">➕ เพิ่มสินค้าใหม่</h3>
+        <button onclick="closeItemModal()"
+          style="background:rgba(255,255,255,0.08);border:none;border-radius:8px;width:30px;height:30px;color:var(--text-muted);cursor:pointer;font-size:1rem">×</button>
+      </div>
+      <div class="redeem-modal-body">
+        <div class="item-form-grid">
+          <div class="item-form-row">
+            <label class="item-form-label">ไอคอน (Emoji)</label>
+            <input type="text" id="if-icon" class="aq-input" placeholder="☕" maxlength="4"
+              style="width:80px;text-align:center;font-size:1.5rem" />
+          </div>
+          <div class="item-form-row">
+            <label class="item-form-label">ชื่อสินค้า</label>
+            <input type="text" id="if-name" class="aq-input" placeholder="คูปองน้ำคาเฟ่" style="flex:1" />
+          </div>
+          <div class="item-form-row">
+            <label class="item-form-label">คำอธิบาย</label>
+            <textarea id="if-desc" class="aq-input" placeholder="รายละเอียดของรางวัล..." rows="2"
+              style="flex:1;resize:vertical;font-family:inherit"></textarea>
+          </div>
+          <div class="item-form-row">
+            <label class="item-form-label">ราคา (Token)</label>
+            <input type="number" id="if-cost" class="aq-input aq-amount" placeholder="1000" min="1"
+              style="width:140px" />
+          </div>
+          <div class="item-form-row">
+            <label class="item-form-label">หมวดหมู่</label>
+            <select id="if-category" class="aq-input" style="flex:1">
+              <option value="grade">📝 คะแนน</option>
+              <option value="coupon">🎫 คูปอง</option>
+              <option value="privilege">⭐ สิทธิพิเศษ</option>
+              <option value="other">📦 อื่นๆ</option>
+            </select>
+          </div>
+          <div class="item-form-row">
+            <label class="item-form-label">สีธีม</label>
+            <input type="color" id="if-color" value="#6C63FF"
+              style="width:50px;height:36px;border-radius:8px;border:none;cursor:pointer;background:none" />
+          </div>
+          <div class="item-form-row">
+            <label class="item-form-label">จำกัดจำนวน</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input type="checkbox" id="if-limited" style="width:18px;height:18px;accent-color:var(--primary)" />
+              <span style="font-size:0.85rem;color:var(--text-muted)">ทำเครื่องหมายว่าเป็นสินค้าจำกัด</span>
+            </label>
+          </div>
+        </div>
+        <div id="item-modal-error"
+          style="color:var(--danger);font-size:0.82rem;min-height:18px;text-align:center;margin-top:4px"></div>
+        <div class="redeem-modal-btns" style="margin-top:12px">
+          <button class="redeem-btn-cancel" onclick="closeItemModal()">ยกเลิก</button>
+          <button class="redeem-btn-confirm" onclick="saveItemModal()">💾 บันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM ACTION MODAL ===== -->
+  <div class="modal-overlay hidden" id="confirm-action-modal-overlay" onclick="closeConfirmActionModal(event)">
+    <div class="admin-modal" id="confirm-action-modal" style="max-width:400px; padding:24px; text-align:center; border-radius:16px; margin:auto;">
+      <div id="confirm-action-icon" style="font-size: 3.5rem; margin-bottom: 12px;">❓</div>
+      <h3 id="confirm-action-title" style="margin-bottom: 8px; color: var(--text-main); font-size: 1.25rem;">ยืนยันการทำรายการ</h3>
+      <p id="confirm-action-text" style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px; white-space: pre-wrap;">คุณแน่ใจหรือไม่?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="aqf-btn aqf-sub" onclick="closeConfirmActionModal()" style="flex:1; padding:10px; font-size:1rem; background:rgba(255,255,255,0.1); color:var(--text-main);">ยกเลิก</button>
+        <button id="confirm-action-btn" class="aqf-btn aqf-add" style="flex:1; padding:10px; font-size:1rem;">✅ ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN LOGIN MODAL ===== -->
+
+  <div class="modal-overlay hidden" id="admin-modal-overlay" onclick="closeAdminModal(event)">
+    <div class="admin-modal" id="admin-modal">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="admin-modal-title">เข้าสู่ระบบสำหรับผู้ดูแล</h3>
+          <p class="admin-modal-sub">เฉพาะผู้ดูแลระบบเท่านั้น</p>
+        </div>
+        <button class="admin-modal-close" onclick="closeAdminModal()">×</button>
+      </div>
+      <div class="admin-modal-body">
+        <div class="form-group">
+          <label for="admin-username">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" id="admin-username" placeholder="Username" autocomplete="off"
+              onkeydown="if(event.key==='Enter') adminLogin()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔑</span>
+            <input type="password" id="admin-password" placeholder="Password"
+              onkeydown="if(event.key==='Enter') adminLogin()" />
+          </div>
+        </div>
+        <div class="form-error" id="admin-modal-error"></div>
+        <button class="btn-primary" id="btn-admin-login" onclick="adminLogin()" style="margin-top:4px">
+          <span>เข้าสู่ระบบ</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ QUESTION MODAL ===== -->
+  <div class="modal-overlay hidden" id="quiz-q-modal-overlay" onclick="closeQuizQuestionModal(event)">
+    <div class="quiz-modal" id="quiz-q-modal">
+      <div class="quiz-modal-header">
+        <h3 id="quiz-q-modal-title">➕ เพิ่มคำถามใหม่</h3>
+        <button onclick="closeQuizQuestionModal()" class="quiz-modal-close">×</button>
+      </div>
+      <div class="quiz-modal-body">
+        <!-- Category -->
+        <div class="item-form-row">
+          <label class="item-form-label">🗂️ หมวดหมู่ <span style="color:var(--danger)">*</span></label>
+          <select id="qq-category" class="aq-input" style="flex:1"></select>
+        </div>
+        <!-- Question text -->
+        <div class="item-form-row" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <label class="item-form-label">❓ คำถาม <span style="color:var(--danger)">*</span></label>
+          <textarea id="qq-question" class="aq-input" rows="3" placeholder="พิมพ์คำถามที่นี่..."
+            style="width:100%;resize:vertical;font-family:inherit"></textarea>
+        </div>
+        <!-- Image upload -->
+        <div class="item-form-row" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <label class="item-form-label">🖼️ รูปภาพโจทย์ (ไม่บังคับ)</label>
+          <div class="quiz-img-upload-zone" id="quiz-img-zone"
+            onclick="document.getElementById('qq-img-input').click()">
+            <span id="quiz-img-zone-text">📁 คลิกเพื่ออัปโหลดรูปภาพ</span>
+            <img id="quiz-img-preview" src="" alt=""
+              style="display:none;max-width:100%;max-height:160px;border-radius:8px;margin-top:8px" />
+          </div>
+          <input type="file" id="qq-img-input" accept="image/*" style="display:none"
+            onchange="handleQuizImageUpload(event)" />
+          <button id="quiz-img-remove-btn" onclick="removeQuizImage()"
+            style="display:none;background:rgba(255,82,82,0.15);color:var(--danger);border:1px solid rgba(255,82,82,0.3);border-radius:8px;padding:4px 12px;cursor:pointer;font-size:0.8rem;font-family:inherit">🗑️
+            ลบรูปภาพ</button>
+        </div>
+        <!-- Answer choices -->
+        <div style="margin:8px 0 4px">
+          <label class="item-form-label">📋 ตัวเลือกคำตอบ <span style="color:var(--danger)">*</span></label>
+          <p style="font-size:0.75rem;color:var(--text-muted)">คลิก 🔘 เพื่อตั้งเป็นคำตอบที่ถูกต้อง</p>
+        </div>
+        <div id="qq-choices-list">
+          <!-- JS rendered -->
+        </div>
+        <button onclick="addQuizChoice()"
+          style="background:rgba(108,99,255,0.15);color:var(--primary-light);border:1px dashed rgba(108,99,255,0.4);border-radius:10px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:0.85rem;width:100%;margin-top:4px;transition:0.2s">➕
+          เพิ่มตัวเลือก</button>
+        <!-- Explanation -->
+        <div class="item-form-row" style="flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px">
+          <label class="item-form-label">💡 คำอธิบายเฉลย (ไม่บังคับ)</label>
+          <textarea id="qq-explanation" class="aq-input" rows="2" placeholder="อธิบายเหตุผลว่าทำไมคำตอบนี้ถึงถูก..."
+            style="width:100%;resize:vertical;font-family:inherit"></textarea>
+        </div>
+        <!-- Token reward -->
+        <div class="item-form-row">
+          <label class="item-form-label">🪙 Token รางวัล <span style="color:var(--danger)">*</span></label>
+          <input type="number" id="qq-token" class="aq-input aq-amount" min="1" value="10" placeholder="10"
+            style="width:120px" />
+        </div>
+        <div id="quiz-q-modal-error"
+          style="color:var(--danger);font-size:0.82rem;min-height:18px;text-align:center;margin-top:4px"></div>
+        <div class="redeem-modal-btns" style="margin-top:12px">
+          <button class="redeem-btn-cancel" onclick="closeQuizQuestionModal()">ยกเลิก</button>
+          <button class="redeem-btn-confirm" onclick="saveQuizQuestion()">💾 บันทึกคำถาม</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ CATEGORY MODAL ===== -->
+  <div class="modal-overlay hidden" id="quiz-cat-modal-overlay" onclick="closeQuizCategoryModal(event)">
+    <div class="quiz-modal" id="quiz-cat-modal" style="max-width:420px">
+      <div class="quiz-modal-header">
+        <h3 id="quiz-cat-modal-title">🗂️ เพิ่มหมวดหมู่</h3>
+        <button onclick="closeQuizCategoryModal()" class="quiz-modal-close">×</button>
+      </div>
+      <div class="quiz-modal-body">
+        <div class="item-form-row">
+          <label class="item-form-label">ชื่อหมวดหมู่ <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="qc-name" class="aq-input" placeholder="เช่น ฮาร์ดแวร์คอมพิวเตอร์" style="flex:1" />
+        </div>
+        <div class="item-form-row">
+          <label class="item-form-label">ไอคอน (Emoji)</label>
+          <input type="text" id="qc-icon" class="aq-input" placeholder="💻" maxlength="4"
+            style="width:80px;text-align:center;font-size:1.5rem" />
+        </div>
+        <div class="item-form-row">
+          <label class="item-form-label">คำอธิบาย</label>
+          <input type="text" id="qc-desc" class="aq-input" placeholder="คำอธิบายหมวดหมู่" style="flex:1" />
+        </div>
+        <div class="item-form-row">
+          <label class="item-form-label">สีธีม</label>
+          <input type="color" id="qc-color" value="#6C63FF"
+            style="width:50px;height:36px;border-radius:8px;border:none;cursor:pointer;background:none" />
+        </div>
+        <div id="quiz-cat-modal-error"
+          style="color:var(--danger);font-size:0.82rem;min-height:18px;text-align:center;margin-top:4px"></div>
+        <div class="redeem-modal-btns" style="margin-top:12px">
+          <button class="redeem-btn-cancel" onclick="closeQuizCategoryModal()">ยกเลิก</button>
+          <button class="redeem-btn-confirm" onclick="saveQuizCategory()">💾 บันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ASSIGNMENT COLUMN MODAL ===== -->
+  <div class="modal-overlay hidden" id="assignment-col-modal-overlay">
+    <div class="quiz-modal" id="assignment-col-modal" style="max-width:420px">
+      <div class="quiz-modal-header">
+        <h3 id="assignment-col-modal-title">📌 สร้างหัวข้องาน</h3>
+        <button onclick="closeAssignmentColumnModal()" class="quiz-modal-close">×</button>
+      </div>
+      <div class="quiz-modal-body">
+        <div class="item-form-row">
+          <label class="item-form-label">ชื่อหัวข้องาน <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="ac-name" class="aq-input" placeholder="เช่น งานที่ 1 หรือ สมุดคณิต" style="flex:1" />
+        </div>
+        <div class="item-form-row" style="margin-top:10px">
+          <label class="item-form-label">คะแนนเต็ม</label>
+          <input type="number" id="ac-max-score" class="aq-input" placeholder="10" min="1" style="width:100px" />
+        </div>
+        <div id="assignment-col-modal-error"
+          style="color:var(--danger);font-size:0.82rem;min-height:18px;text-align:center;margin-top:8px"></div>
+        <div class="redeem-modal-btns" style="margin-top:12px">
+          <button class="redeem-btn-cancel" onclick="closeAssignmentColumnModal()">ยกเลิก</button>
+          <button class="redeem-btn-confirm" onclick="saveAssignmentColumn()">💾 บันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN: Edit Student Info Modal ===== -->
+  <div class="modal-overlay hidden" id="edit-stu-modal-overlay"
+    onclick="if(event.target===this)closeEditStudentModal()">
+    <div class="quiz-modal" style="max-width:420px">
+      <h3 style="margin-bottom:4px;font-size:1.1rem">✏️ แก้ไขข้อมูลนักเรียน</h3>
+      <p id="edit-stu-name" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px"></p>
+      <input type="hidden" id="edit-stu-id" />
+
+      <div class="item-form-field" style="margin-bottom:14px">
+        <label class="item-form-label">🏫 ห้องเรียน</label>
+        <select id="edit-stu-room" class="aq-input" style="width:100%">
+          <option value="">-- เลือกห้อง --</option>
+          <option value="ปวช.2/8">ปวช.2/8</option>
+          <option value="ปวช.2/9">ปวช.2/9</option>
+          <option value="ปวช.2/10">ปวช.2/10</option>
+        </select>
+      </div>
+
+      <div class="item-form-field" style="margin-bottom:14px">
+        <label class="item-form-label">📞 เบอร์โทรศัพท์</label>
+        <input type="text" id="edit-stu-phone" class="aq-input" placeholder="0812345678" style="width:100%"
+          maxlength="15" />
+      </div>
+
+      <div class="item-form-field" style="margin-bottom:14px">
+        <label class="item-form-label">📧 อีเมล</label>
+        <input type="email" id="edit-stu-email" class="aq-input" placeholder="example@email.com" style="width:100%" />
+      </div>
+
+      <div class="item-form-field" style="margin-bottom:14px">
+        <label class="item-form-label">🔑 เปลี่ยนรหัสผ่าน (เว้นว่างไว้หากไม่เปลี่ยน)</label>
+        <input type="text" id="edit-stu-password" class="aq-input" placeholder="ใส่รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)"
+          style="width:100%" />
+      </div>
+
+      <div id="edit-stu-modal-error"
+        style="color:var(--danger);font-size:0.82rem;min-height:18px;text-align:center;margin-bottom:10px"></div>
+
+      <div class="redeem-modal-btns">
+        <button class="redeem-btn-cancel" onclick="closeEditStudentModal()">ยกเลิก</button>
+        <button class="redeem-btn-confirm" onclick="saveEditStudent()">💾 บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MYSTERY EGG POPUP ===== -->
+  <div id="mystery-egg-overlay" style="display:none;">
+    <div class="mystery-egg-popup" id="mystery-egg-popup">
+      <div class="egg-confetti-wrap" id="egg-confetti-wrap"></div>
+
+      <!-- Phase 1: Tap to crack -->
+      <div id="egg-phase-crack">
+        <div class="mystery-egg-popup-title">🥚 ไข่ปริศนา</div>
+        <div class="mystery-egg-popup-subtitle">แตะไข่เพื่อค้นหาของรางวัล...</div>
+
+        <div class="egg-container" id="egg-container" onclick="tapEgg()">
+          <svg class="egg-svg" id="egg-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- Egg body -->
+            <defs>
+              <radialGradient id="eggGrad" cx="35%" cy="25%" r="65%">
+                <stop offset="0%" stop-color="#8B5E3C" />
+                <stop offset="40%" stop-color="#5C3317" />
+                <stop offset="100%" stop-color="#2E1A0E" />
+              </radialGradient>
+              <radialGradient id="eggShine" cx="30%" cy="20%" r="40%">
+                <stop offset="0%" stop-color="rgba(255,200,120,0.4)" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+              <filter id="eggGlow">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Shadow -->
+            <ellipse cx="100" cy="228" rx="55" ry="8" fill="rgba(0,0,0,0.3)" />
+            <!-- Egg base -->
+            <path
+              d="M100 12 C55 12 20 75 20 145 C20 195 55 228 100 228 C145 228 180 195 180 145 C180 75 145 12 100 12 Z"
+              fill="url(#eggGrad)" />
+            <!-- Shine overlay -->
+            <path
+              d="M100 12 C55 12 20 75 20 145 C20 195 55 228 100 228 C145 228 180 195 180 145 C180 75 145 12 100 12 Z"
+              fill="url(#eggShine)" />
+            <!-- Spots/texture -->
+            <circle cx="65" cy="80" r="6" fill="rgba(0,0,0,0.2)" />
+            <circle cx="130" cy="100" r="4" fill="rgba(0,0,0,0.2)" />
+            <circle cx="80" cy="160" r="5" fill="rgba(0,0,0,0.15)" />
+            <circle cx="120" cy="55" r="3" fill="rgba(0,0,0,0.2)" />
+            <circle cx="148" cy="155" r="4" fill="rgba(0,0,0,0.18)" />
+            <!-- Crack lines (hidden initially, shown on tap) -->
+            <g id="egg-cracks" opacity="0">
+              <path class="egg-crack" id="crack1" d="M100 100 L115 80 L105 60" stroke="rgba(255,200,80,0.9)"
+                stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <path class="egg-crack" id="crack2" d="M85 140 L95 120 L85 105" stroke="rgba(255,180,50,0.8)"
+                stroke-width="2" fill="none" stroke-linecap="round" />
+              <path class="egg-crack" id="crack3" d="M115 160 L125 140 L118 125" stroke="rgba(255,200,80,0.7)"
+                stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <path class="egg-crack" id="crack4" d="M70 120 L80 100 L72 88" stroke="rgba(255,180,60,0.6)"
+                stroke-width="1.5" fill="none" stroke-linecap="round" />
+            </g>
+            <!-- Glow inside (hidden, shown on tap progress) -->
+            <path id="egg-inner-glow"
+              d="M100 12 C55 12 20 75 20 145 C20 195 55 228 100 228 C145 228 180 195 180 145 C180 75 145 12 100 12 Z"
+              fill="rgba(255,200,60,0)" style="transition:fill 0.5s" />
+          </svg>
+        </div>
+
+        <p class="egg-click-hint">👆 แตะไข่เพื่อฟัก!</p>
+        <p class="egg-tap-count" id="egg-tap-count"></p>
+        <button class="egg-popup-btn egg-popup-btn-secondary" onclick="closeMysteryEgg()" style="margin-top:1rem">❌
+          ยกเลิก (คืน Token)</button>
+      </div>
+
+      <!-- Phase 2: Reward Reveal -->
+      <div id="egg-phase-reward" style="display:none">
+        <div class="mystery-egg-popup-title" id="egg-reveal-title">✨ ได้รับรางวัล!</div>
+        <div class="egg-reward-reveal show" id="egg-reward-area">
+          <div class="egg-reward-icon-big" id="egg-reward-icon">🎁</div>
+          <span class="egg-reward-rarity" id="egg-reward-rarity">ปกติ</span>
+          <div class="egg-reward-name" id="egg-reward-name">รางวัล</div>
+          <div class="egg-reward-desc" id="egg-reward-desc">คำอธิบาย</div>
+        </div>
+        <button class="egg-popup-btn egg-popup-btn-primary" onclick="closeMysteryEgg()" style="margin-top:1.5rem">🎉
+          รับรางวัล!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MULTI EGG RESULT POPUP ===== -->
+  <div id="multi-egg-overlay" style="display:none;">
+    <div class="mystery-egg-popup" id="multi-egg-popup" style="max-width:560px;padding:2rem 1.5rem 1.5rem">
+      <div class="egg-confetti-wrap" id="multi-egg-confetti"></div>
+      <div class="mystery-egg-popup-title" id="multi-egg-title">🥚 เปิดไข่!</div>
+      <div class="mystery-egg-popup-subtitle" id="multi-egg-subtitle"></div>
+      <div class="multi-egg-results-grid" id="multi-egg-results-grid"></div>
+      <div id="multi-egg-summary" style="margin:1rem 0 0.5rem"></div>
+      <button class="egg-popup-btn egg-popup-btn-primary" onclick="closeMultiEgg()" style="margin-top:1rem">🎉
+        รับรางวัลทั้งหมด!</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">ข้อความ</span>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>กำลังโหลด...</p>
+  </div>
+
+  <!-- Background Music Player -->
+  <div class="bg-music-widget" id="bg-music-widget">
+    <button class="bg-music-toggle" id="bg-music-toggle" onclick="toggleBgMusic()">
+      <span id="bg-music-icon">🔇</span>
+    </button>
+    <div class="bg-music-controls">
+      <input type="range" id="bg-music-volume" min="0" max="1" step="0.01" value="0.5"
+        oninput="changeBgVolume(this.value)">
+    </div>
+  </div>
+  <audio id="bg-audio" loop>
+    <!-- ไฟล์เสียงพื้นหลัง (หากต้องการเปลี่ยนชื่อไฟล์ ให้แก้ไข src ตรงนี้) -->
+    <source src="bg-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+
+  <!-- External Library for Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <script src="app.js?v=2026040704"></script>
+  <script src="noisegame.js?v=2026032701"></script>
+  <script src="grouping.js?v=2026033102"></script>
+  <script src="battle.js?v=2026040703"></script>
+</body>
+
+</html>
